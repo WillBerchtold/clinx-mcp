@@ -270,6 +270,8 @@ serves it (a PNG of 1024 by 1024 and the same mark as an SVG). The 2026-07-28 re
 them on every answer. Of the older revisions only 2025-11-25 has a place for them, in the
 handshake; a client that agrees an earlier one is told the name, title and version as before.
 
+Version 0.4.0 adds the three Medicare and Medicaid tools.
+
 On 15 November 2026 Claude Code 2.1.306 was pointed at the server. It opened with
 `server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty now). Those exact messages are now
 one of the tests. A whole question asked through an assistant, start to finish, has not been
@@ -332,7 +334,7 @@ The copy at clinx.org/mcp is counted this way and no other. The site's
 
 ## Tests
 
-    npm test          # 101 tests and 3 live checks that are skipped, no network
+    npm test          # 126 tests and 3 live checks that are skipped, no network
     npm run test:live # three checks against the published files at clinx.org
 
 The tests cover both protocol eras, every tool, every kind of mistaken input, a health center

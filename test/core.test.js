@@ -615,7 +615,7 @@ test('find_bills: where the rows are long, the list holds as many whole rows as 
 test('the version is the same wherever it is stated', async () => {
   const { readFile } = await import('node:fs/promises');
   const stated = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
-  assert.equal(stated, '0.3.3');
+  assert.equal(stated, '0.4.0');
   assert.equal(SERVER.version, stated);
   assert.equal((await ask('initialize', { protocolVersion: LEGACY[0], capabilities: {}, clientInfo: { name: 't', version: '0' } })).result.serverInfo.version, stated);
 });

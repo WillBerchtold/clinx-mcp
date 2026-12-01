@@ -26,7 +26,7 @@ const ICONS = [
 export const SERVER = {
   name: 'clinx-340b',
   title: 'ClinX open data: 340B and health centers',
-  version: '0.3.3',
+  version: '0.4.0',
   description: 'ClinX\'s open data for clinics, in two groups. 340B: state laws on the books, bills in Congress and the state legislatures, federal rules and notices, the reports covered entities and states have filed, the states whose law requires reports, and a calendar of their dates. Health centers: what each health center reported to HRSA, HRSA\'s funding opportunities and their dates, shortage designations and health center sites by state, Medicare\'s per-visit rate for health centers, the Rhode Island and Massachusetts Medicare cost reports, and the states\' Medicaid payment to health centers where confirmed.',
   websiteUrl: 'https://clinx.org',
   icons: ICONS,
