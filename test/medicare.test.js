@@ -163,3 +163,29 @@ test('about_the_data names the Medicare and Medicaid tools and what is held', as
   assert.deepEqual(m.medicaid_states_read, ['MA', 'RI']);
   assert.match(m.tools, /state_medicaid_health_center_payment/);
 });
+
+test('a Medicare file that cannot be read is counted as tables unreachable, not as a mistake', async () => {
+  const { describeRequest } = await import('../src/usage.js');
+  const { HC_FILES } = await import('../src/health-centers.js');
+  const { makeTables } = await import('../src/tables.js');
+  const { readFile } = await import('node:fs/promises');
+  const SOURCE = 'https://clinx.org/data/';
+  const DATA = fileURLToPath(new URL('./data/', import.meta.url));
+  const fetcher = async (url) => {
+    const name = String(url).slice(SOURCE.length);
+    if (name === HC_FILES.medicareRate || name === HC_FILES.medicaid) return { ok: false, status: 404 };
+    try {
+      const file = JSON.parse(await readFile(`${DATA}${name}`, 'utf8'));
+      return { ok: true, status: 200, json: async () => file };
+    } catch {
+      return { ok: false, status: 404 };
+    }
+  };
+  const down = makeTables({ source: SOURCE, fetcher, now: () => Date.parse('2026-12-01T12:00:00Z') });
+  for (const [name, args, said] of [['medicare_health_center_rate', {}, /Medicare's rate could not be read just now/], ['state_medicaid_health_center_payment', { state: 'RI' }, /could not be read just now/]]) {
+    const message = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } };
+    const reply = await handle(message, down);
+    assert.match(reply.result.content[0].text, said, name);
+    assert.equal(describeRequest(message, reply).outcome, 'tables unreachable', name);
+  }
+});
