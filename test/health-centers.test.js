@@ -57,7 +57,7 @@ const refused = async (name, args) => {
 test('the five health center tools are listed after the 340B tools, described plainly, and read only', () => {
   const names = TOOLS.map((t) => t.name);
   assert.deepEqual(HEALTH_CENTER_TOOLS.map((t) => t.name), NAMES);
-  assert.deepEqual(names.slice(-6), [...NAMES, 'about_the_data']);
+  assert.deepEqual(names.slice(-9, -4), NAMES);
   for (const tool of TOOLS.filter((t) => NAMES.includes(t.name))) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.inputSchema.additionalProperties, false);

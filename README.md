@@ -18,7 +18,7 @@ published as a package yet, so to run your own copy you start it yourself, as sh
 
 Assistants such as Claude can be given "tools": small lookups they may call while answering a
 question. The Model Context Protocol (MCP) is the common way to offer such tools. This is an MCP
-server with seventeen of them.
+server with twenty of them.
 
 Ask an assistant "which states passed a contract pharmacy law this year?" and, with this server
 connected, it does not have to guess or search the web. It asks the server, gets rows from the
@@ -30,9 +30,9 @@ for an hour, and answers from that copy. The six 340B tables are read when the f
 arrives. A health center file is read only when a health center question is asked. It only reads. It has no sign-in, no key, no
 account, and it keeps nothing about who asked what.
 
-## The seventeen tools
+## The twenty tools
 
-Eleven answer about 340B, five about health centers, and `about_the_data` covers both groups.
+Eleven answer about 340B, five about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
 
 | Tool | What it answers |
 | --- | --- |
@@ -148,6 +148,23 @@ date that cannot exist such as 2026-13-45, a bill that is not in the table) is s
 words, so the assistant can correct itself. A wrong value longer than 80 characters is said back
 as its first 80 and an ellipsis.
 
+
+### The Medicare and Medicaid tools
+
+Three tools answer how Medicare and Medicaid pay health centers. They read
+`health-centers/medicare/rate.json`, `cost-reports.json` and `medicaid.json` on clinx.org.
+
+| Tool | What it answers |
+| --- | --- |
+| `medicare_health_center_rate` | Medicare's national per-visit rate for health centers each year from 2020, the change from the year before, and the sentence from CMS that states the rate. With `state` (RI or MA): each area's factor where CMS's factor file for the year is held, and the rate times the factor, labelled as ClinX's arithmetic and not rounded. For 2026 and 2027, the physician fee schedule's conversion factor from the same rule. |
+| `get_health_center_cost_report` | A Rhode Island or Massachusetts health center's Medicare cost reports, newest fiscal year first, by key, grant number or Medicare number (CCN). Each figure as filed, with its worksheet, line and column; how the report is tied to the health center (exact grant number, or a written check with its reason). |
+| `state_medicaid_health_center_payment` | A state's Medicaid payment to health centers, field by field. A field has a value only when its quote was matched against a saved copy of the state's own document and a checker agreed; otherwise it says why not. A state not read says so. |
+
+- **No figure is added to another**, across lines or across reports, and no health center is
+  compared with another. A cost report covers the center's own fiscal year, often July to June.
+- **Nothing is a guess.** A Medicaid field not confirmed gives no value at all.
+- **None of it is billing, coding or legal advice**, and every answer says so.
+
 ### How much one answer holds
 
 A tool's answer is sent once, as JSON in one block of text. An assistant that takes too much at
@@ -223,8 +240,9 @@ function, which is how the program on your own computer works with a plain copy 
 | `src/core.js` | The server itself: reads one message, writes one answer. |
 | `src/split.js` | Cuts the filed reports file into an index and one small file for each report. |
 | `src/pages.js` | Where each filed report is shown on clinx.org. |
-| `src/tools.js` | The list of all seventeen tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
+| `src/tools.js` | The list of all twenty tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
 | `src/health-center-tools.js` | The five health center tools, and what `about_the_data` says about the health center sets. |
+| `src/medicare-tools.js` | The three Medicare and Medicaid tools, and what `about_the_data` says about their files. |
 | `src/health-centers.js` | The health center files: their names, the shape each is checked for, and when each is read. |
 | `src/inputs.js` | Small helpers both groups of tools share for checking what was asked. |
 | `src/tables.js` | Fetches the six 340B files and keeps them for an hour. Holds a report's lines as text and reads them back only for the report asked for. Hands the health center pieces to the tools. |
@@ -253,7 +271,7 @@ them on every answer. Of the older revisions only 2025-11-25 has a place for the
 handshake; a client that agrees an earlier one is told the name, title and version as before.
 
 On 15 November 2026 Claude Code 2.1.306 was pointed at the server. It opened with
-`server/discover`, was told 2026-07-28, and listed the tools (seven then, seventeen now). Those exact messages are now
+`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty now). Those exact messages are now
 one of the tests. A whole question asked through an assistant, start to finish, has not been
 tried yet; nor has any other client.
 

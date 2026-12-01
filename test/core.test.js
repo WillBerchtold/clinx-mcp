@@ -109,7 +109,7 @@ test('the older protocol: ping, the tool list and a tool call work without _meta
   assert.deepEqual((await ask('ping')).result, {});
   const { result } = await ask('tools/list');
   assert.equal(result.resultType, undefined);
-  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'find_health_centers', 'get_health_center_report', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'about_the_data']);
+  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'find_health_centers', 'get_health_center_report', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'medicare_health_center_rate', 'get_health_center_cost_report', 'state_medicaid_health_center_payment', 'about_the_data']);
 });
 
 test('a notification gets no answer', async () => {
@@ -139,12 +139,12 @@ test('every tool is described so a client can show and call it', () => {
 });
 
 test('every tool states its hints as plain true or false: it reads, removes nothing and reaches nothing outside', async () => {
-  assert.equal(TOOLS.length, 17);
+  assert.equal(TOOLS.length, 20);
   // As the tools are written, and as a client is sent them, the older way and the newer way.
   const listed = (await ask('tools/list')).result.tools;
   const listedModern = (await modern('tools/list')).result.tools;
-  assert.equal(listed.length, 17);
-  assert.equal(listedModern.length, 17);
+  assert.equal(listed.length, 20);
+  assert.equal(listedModern.length, 20);
   for (const tool of [...TOOLS, ...listed, ...listedModern]) {
     // A directory that lists servers asks for these three to be said, never left to a default.
     for (const hint of ['readOnlyHint', 'destructiveHint', 'openWorldHint']) assert.equal(typeof tool.annotations[hint], 'boolean', `${tool.name}.${hint}`);
@@ -519,6 +519,9 @@ test('every tool sends its answer once, as text, and no whole reply passes the s
     find_funding_opportunities: { limit: 100 },
     health_center_calendar: { from: '2000-01-01', limit: 100 },
     shortage_area_changes: { state: 'RI', show: 'recent', limit: 100 },
+    medicare_health_center_rate: { state: 'MA' },
+    get_health_center_cost_report: { health_center: '010480', limit: 40 },
+    state_medicaid_health_center_payment: { state: 'MA' },
     about_the_data: {},
   };
   assert.deepEqual(Object.keys(calls).sort(), TOOLS.map((t) => t.name).sort(), 'every tool is called here');
