@@ -15,6 +15,7 @@
     "start": "node src/stdio.js",
     "serve": "node src/serve.js",
     "test": "node --test",
-    "test:live": "CLINX_LIVE=1 node --test test/live.test.js"
+    "test:live": "CLINX_LIVE=1 node --test test/live.test.js",
+    "check:public-text": "node scripts/check-public-text.mjs"
   }
 }
