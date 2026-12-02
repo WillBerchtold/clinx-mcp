@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 /** What is not said in public, each with a pattern. */
 export const TERMS = [
   { id: 'site-owner', re: /\b(?:the|site|site's|our) owner\b(?!\s+(?:of|and operator)\b)|\bowner's\b|\bOwner (?:standard|direction|rule|rulings?|decision|approval|choice)s?\b|\(owner,|\bowner approval\b/gi },
-  { id: 'approvals-line', re: /\bapprovals? lines? \d|\bAPPROVALS\b/g },
+  // A numbered approvals line in any case ("Approvals lines 140 and 141"); the file's name in capitals only.
+  { id: 'approvals-line', re: /\b[Aa][Pp][Pp][Rr][Oo][Vv][Aa][Ll][Ss]? [Ll][Ii][Nn][Ee][Ss]? \d|\bAPPROVALS\b/g },
   { id: 'hub', re: /\bthe hub's\b|\bhub's (?:instruction|request|note|independent|checker|call)|\bthe hub (?:decides|said|asked|chose)\b|\bhub-check(?:er)?\b/gi },
   { id: 'rulebook', re: /\brulebook\b/gi },
   // Model and product names, and version-like forms of them (company names such as Anthropic or xAI are fine).
