@@ -18,7 +18,8 @@ export const TERMS = [
   { id: 'approvals-line', re: /\bapprovals? lines? \d|\bAPPROVALS\b/g },
   { id: 'hub', re: /\bthe hub's\b|\bhub's (?:instruction|request|note|independent|checker|call)|\bthe hub (?:decides|said|asked|chose)\b|\bhub-check(?:er)?\b/gi },
   { id: 'rulebook', re: /\brulebook\b/gi },
-  { id: 'grok', re: /\bGrok\b/g },
+  // Model and product names, and version-like forms of them (company names such as Anthropic or xAI are fine).
+  { id: 'model-name', re: /\b[Gg]rok\b|\b(?:Fable|Sonnet|Opus|Haiku|Muse)\b|\b(?:fable|sonnet|opus|haiku|muse)[\s-]?\d|\bclaude-(?:fable|sonnet|opus|haiku)\b|"(?:fable|sonnet|opus|haiku|muse)"/g },
   { id: 'claude-folder', re: /~\/\.claude\b|\.claude\/(?:projects|worktrees|skills)\b|memory folder/gi },
   { id: 'private-path', re: /owner's Mac|\/Users\/vvillb\b|-Users-vvillb\b|(?<![A-Za-z])vvillb\b|~\/AI Projects\b|\bAI Projects\/|\bclinx\/planning\/|\bDECISIONS-LOG\b/g },
   { id: 'session-id', re: /\blocal_[0-9a-f]{8}-[0-9a-f]{4}\b/g },
