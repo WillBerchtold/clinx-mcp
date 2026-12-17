@@ -334,8 +334,10 @@ The copy at clinx.org/mcp is counted this way and no other. The site's
 
 ## Tests
 
-    npm test          # 126 tests and 3 live checks that are skipped, no network
+    npm test          # 130 tests and 3 live checks that are skipped, no network
     npm run test:live # three checks against the published files at clinx.org
+
+Every pull request runs `npm test` and `npm run check:public-text` (`.github/workflows/checks.yml`).
 
 The tests cover both protocol eras, every tool, every kind of mistaken input, a health center
 file that cannot be read (its tool says so and the others go on answering), what a host is
