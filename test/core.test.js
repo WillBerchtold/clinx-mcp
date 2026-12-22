@@ -184,6 +184,25 @@ test('find_bills: by state, role, stage, kind and words', async () => {
   assert.equal(none.matched, 0);
 });
 
+test('two Congresses may number a bill alike: every bill comes with its session, and the overview counts by session', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const fetcher = async (url) => {
+    const name = String(url).split('/').pop();
+    const file = JSON.parse(await readFile(`${DATA}/${name}`, 'utf8'));
+    if (name === '340b-bills.json') {
+      const older = file.bills.find((b) => b.bill_id === 'us-119-hr4581');
+      file.bills.push({ ...older, bill_id: 'us-120-hr4581', session: '120th Congress', session_end: '2029-01-03', title: 'Another bill', latest_action_date: '2027-01-12' });
+    }
+    return { ok: true, status: 200, json: async () => file };
+  };
+  const next = makeTables({ source: 'https://clinx.org/data/', fetcher, now: () => Date.parse('2027-02-01T12:00:00Z') });
+  const call = async (name, args) => read((await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, next)).result);
+  const found = await call('find_bills', { text: 'H.R. 4581' });
+  assert.deepEqual(found.bills.map((b) => [b.bill, b.session, b.session_end]), [['H.R. 4581', '120th Congress', '2029-01-03'], ['H.R. 4581', '119th Congress', '2027-01-03']]);
+  const us = await call('state_overview', { state: 'US' });
+  assert.deepEqual(Object.entries(us.bills.by_session), [['120th Congress', 1], ['119th Congress', us.bills.count - 1]], 'newest session first');
+});
+
 test('find_bills: a stage that names a chamber is found under the looser stage', async () => {
   const all = read(await run('find_bills', { limit: 100 })).bills;
   const reported = read(await run('find_bills', { stage: 'Reported by committee' }));
@@ -363,6 +382,7 @@ test('state_overview: laws, bills and what is next, with pages that exist', asyn
   assert.equal(il.laws.count, 3);
   assert.equal(il.bills.count, 6);
   assert.equal(il.bills.by_stage['Became law'], 2);
+  assert.equal(Object.values(il.bills.by_session).reduce((a, b) => a + b, 0), il.bills.count, 'every bill is in one session');
   assert.deepEqual(il.pages, { laws: 'https://clinx.org/laws/il/', bills: 'https://clinx.org/bills/il/', calendar: 'https://clinx.org/calendar/il/' });
 
   const us = read(await run('state_overview', { state: 'US' }));

@@ -38,7 +38,7 @@ Eleven answer about 340B, five about health centers, three about how Medicare an
 | --- | --- |
 | `find_laws` | State laws on the books that name 340B, by state, kind or words. |
 | `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, dates, the passage that names 340B. |
-| `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. |
+| `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. Each comes with its session, because every session numbers its bills from 1 again. |
 | `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step. |
 | `find_notices` | Federal rules, proposed rules and notices that name 340B, by kind of document, role, words, day of publication, or whether comments are still open. |
 | `get_notice` | One rule or notice in full: the agency that wrote it, what it does about 340B, its comment deadline, the day it takes effect and every other day it sets. |
@@ -46,7 +46,7 @@ Eleven answer about 340B, five about health centers, three about how Medicare an
 | `reporting_states` | The states whose law requires 340B reports, grouped by what the public can see, with what is public, where it stands, whether ClinX holds the figures, and the official sources. Filter by state or group. |
 | `find_filings` | Filed reports, by state, year, entity name or 340B ID, entity type, kind of record or form. Short rows with the ClinX page and the official source; says plainly when a list is cut short. |
 | `get_filing` | One filed report in full: every line as filed with its label, unit and amount, which claim counts are withheld and why, how the figures were checked, recorded discrepancies, and the official file's address, size and SHA-256. A very long report comes in parts. |
-| `state_overview` | One place at a glance: a state's laws, its bills by stage, which group of reporting states it is in, how many filed reports ClinX holds for it, and what is next. `FED` gives the federal agencies. |
+| `state_overview` | One place at a glance: a state's laws, its bills by stage and by session, which group of reporting states it is in, how many filed reports ClinX holds for it, and what is next. `FED` gives the federal agencies. |
 | `about_the_data` | Where the tables come from, when each was last brought up to date, what the filed reports table holds, what the three health center sets are and the day each was read, what HRSA's marks mean, what ClinX does not do, the licence. |
 
 ### The filed reports
