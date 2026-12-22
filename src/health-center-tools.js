@@ -613,7 +613,7 @@ const without = (row, names) => Object.fromEntries(Object.entries(row).filter(([
 const shortageAreaChanges = {
   name: 'shortage_area_changes',
   title: 'Shortage areas and health center sites in a state',
-  description: 'HRSA\'s shortage designations (primary care, dental health and mental health professional shortage areas, and medically underserved areas and populations) and its list of health center sites, for one state or territory. By default it gives the state\'s counts: designations by kind and status, what was designated, withdrawn or updated in the last 365 days, and sites. With show it lists rows: recent (designations with an event in the last 365 days), proposed (designations HRSA proposes to withdraw), or sites (health center sites added to scope in the last 365 days, and sites that are not active). With no state it gives the national counts and the codes held.',
+  description: 'HRSA\'s shortage designations (primary care, dental health and mental health professional shortage areas, and medically underserved areas and populations) and its list of health center sites, for one state or territory. By default it gives the state\'s counts: designations by kind and status, what was designated, withdrawn or updated in the last 365 days, and sites. With show it lists rows: recent (designations with an event in the last 365 days), proposed (designations HRSA lists as Proposed For Withdrawal), or sites (health center sites added to scope in the last 365 days, and sites that are not active). With no state it gives the national counts and the codes held.',
   inputSchema: {
     type: 'object',
     additionalProperties: false,
