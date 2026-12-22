@@ -759,7 +759,7 @@ export async function aboutHealthCenters(t) {
       tools: 'shortage_area_changes',
       page: `${SITE}${areas.page ?? '/health-centers/shortage-areas/'}`,
     }),
-    what_clinx_does_not_do: 'ClinX does not rank or judge a health center, put health centers in the order of a figure, or compare one with another. It does not change, round, add up or estimate a published value, and it does not work out a value HRSA withheld. The health center tools give no name, email address or phone number of a contact person.',
+    what_clinx_does_not_do: 'These tools do not rank or judge a health center, put health centers in the order of a figure, or compare one with another. They give each value as HRSA published it: they do not change, round, add up or estimate one, and they do not work out a value HRSA withheld. They give no name, email address or phone number of a contact person.',
     downloads: `${SITE}/data/`,
   };
 }

@@ -462,7 +462,7 @@ test('about_the_data describes the health center sets, and state_overview points
   assert.match(hc.funding.source, /Grants\.gov/);
   assert.equal(hc.shortage_areas.states_and_territories, 60);
   assert.equal(hc.shortage_areas.read_on, '2026-11-16');
-  assert.match(hc.what_clinx_does_not_do, /does not rank or judge a health center/);
+  assert.match(hc.what_clinx_does_not_do, /do not rank or judge a health center/);
   assert.match(about.what, /health center/);
   assert.equal(about.counts.laws > 0, true);
   assert.doesNotMatch(JSON.stringify(hc), NEVER);
