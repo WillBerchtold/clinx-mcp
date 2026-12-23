@@ -109,7 +109,7 @@ test('the older protocol: ping, the tool list and a tool call work without _meta
   assert.deepEqual((await ask('ping')).result, {});
   const { result } = await ask('tools/list');
   assert.equal(result.resultType, undefined);
-  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'find_health_centers', 'get_health_center_report', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'medicare_health_center_rate', 'get_health_center_cost_report', 'state_medicaid_health_center_payment', 'about_the_data']);
+  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'medicare_health_center_rate', 'get_health_center_cost_report', 'state_medicaid_health_center_payment', 'about_the_data']);
 });
 
 test('a notification gets no answer', async () => {
@@ -139,12 +139,12 @@ test('every tool is described so a client can show and call it', () => {
 });
 
 test('every tool states its hints as plain true or false: it reads, removes nothing and reaches nothing outside', async () => {
-  assert.equal(TOOLS.length, 20);
+  assert.equal(TOOLS.length, 21);
   // As the tools are written, and as a client is sent them, the older way and the newer way.
   const listed = (await ask('tools/list')).result.tools;
   const listedModern = (await modern('tools/list')).result.tools;
-  assert.equal(listed.length, 20);
-  assert.equal(listedModern.length, 20);
+  assert.equal(listed.length, 21);
+  assert.equal(listedModern.length, 21);
   for (const tool of [...TOOLS, ...listed, ...listedModern]) {
     // A directory that lists servers asks for these three to be said, never left to a default.
     for (const hint of ['readOnlyHint', 'destructiveHint', 'openWorldHint']) assert.equal(typeof tool.annotations[hint], 'boolean', `${tool.name}.${hint}`);
@@ -176,7 +176,7 @@ test('find_bills: by state, role, stage, kind and words', async () => {
 
   const limited = read(await run('find_bills', { limit: 2 }));
   assert.equal(limited.bills.length, 2);
-  assert.equal(limited.matched, 14);
+  assert.equal(limited.matched, 15);
   const dates = limited.bills.map((b) => b.latest_step_date);
   assert.ok(dates[0] >= dates[1], 'newest activity first');
 
@@ -398,7 +398,7 @@ test('state_overview: laws, bills and what is next, with pages that exist', asyn
 
 test('about_the_data: counts, dates, licence and where to download', async () => {
   const about = read(await run('about_the_data'));
-  assert.deepEqual(about.counts, { laws: 5, bills: 14, notices: 5, calendar_dates: 84 });
+  assert.deepEqual(about.counts, { laws: 5, bills: 15, notices: 5, calendar_dates: 88 });
   assert.equal(about.up_to_date_as_of.notices, '2026-11-15');
   assert.equal(about.today, TODAY);
   assert.deepEqual(about.notice_types, ['Rule', 'Proposed Rule', 'Notice', 'Presidential Document']);
@@ -536,6 +536,7 @@ test('every tool sends its answer once, as text, and no whole reply passes the s
     state_overview: { state: 'RI' },
     find_health_centers: { limit: 100 },
     get_health_center_report: { health_center: '010120', table: '3A', limit: 200 },
+    health_center_years: { topic: 'report-changes', text: 'a', limit: 100 },
     find_funding_opportunities: { limit: 100 },
     health_center_calendar: { from: '2000-01-01', limit: 100 },
     shortage_area_changes: { state: 'RI', show: 'recent', limit: 100 },
@@ -611,15 +612,15 @@ test('find_bills: where the rows are long, the list holds as many whole rows as 
   const long = makeTables({ source: 'https://clinx.org/data/', fetcher, now: () => Date.parse(`${TODAY}T12:00:00Z`) });
   const call = async (args) => handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_bills', arguments: args } }, long);
   const plain = read(await run('find_bills', { limit: 100 }));
-  assert.equal(plain.bills.length, 14);
+  assert.equal(plain.bills.length, 15);
   assert.doesNotMatch(plain.note, /whole rows/);
 
   const reply = await call({ limit: 100 });
   const cut = read(reply.result);
   const kept = cut.bills.length;
-  assert.ok(kept > 1 && kept < 14, `${kept} rows`);
-  assert.equal(cut.matched, 14, 'how many matched is not changed');
-  assert.ok(cut.note.startsWith(`Showing ${kept} of 14, as many whole rows as fit in one answer: narrow it with state, stage, role, kind or text to see the rest. `), cut.note);
+  assert.ok(kept > 1 && kept < 15, `${kept} rows`);
+  assert.equal(cut.matched, 15, 'how many matched is not changed');
+  assert.ok(cut.note.startsWith(`Showing ${kept} of 15, as many whole rows as fit in one answer: narrow it with state, stage, role, kind or text to see the rest. `), cut.note);
   assert.ok(cut.note.endsWith(plain.note), 'the usual note follows');
   for (const [i, row] of cut.bills.entries()) {
     assert.ok(row.summary.endsWith(LONG), `row ${i} is whole`);
@@ -635,7 +636,7 @@ test('find_bills: where the rows are long, the list holds as many whole rows as 
 test('the version is the same wherever it is stated', async () => {
   const { readFile } = await import('node:fs/promises');
   const stated = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
-  assert.equal(stated, '0.4.0');
+  assert.equal(stated, '0.5.0');
   assert.equal(SERVER.version, stated);
   assert.equal((await ask('initialize', { protocolVersion: LEGACY[0], capabilities: {}, clientInfo: { name: 't', version: '0' } })).result.serverInfo.version, stated);
 });
@@ -659,11 +660,11 @@ test('the tables are fetched once an hour, and a failed refetch keeps the copy a
     return { ok: true, status: 200, json: async () => JSON.parse(text) };
   };
   const held = makeTables({ source: 'https://clinx.org/data/', fetcher, now: () => clock });
-  assert.equal((await held()).bills.length, 14);
+  assert.equal((await held()).bills.length, 15);
   await held();
   assert.equal(calls, 7, 'six files and the index that is not there (the whole file is read instead), fetched once');
   clock = 2 * 60 * 60 * 1000;
   down = true;
-  assert.equal((await held()).bills.length, 14, 'the held copy is still served');
+  assert.equal((await held()).bills.length, 15, 'the held copy is still served');
   assert.equal(calls, 14);
 });

@@ -86,3 +86,15 @@ test('the published health center files answer every health center tool', { skip
   const rows = read(await run('shortage_area_changes', { state: 'RI', show: 'recent' }));
   assert.ok(rows.designations.every((r) => r.state === 'RI'));
 });
+
+// The files behind version 0.5.0 reach clinx.org when the site is next published with them. Until then this skips.
+test('the published yearly figures, rules and pharmacy counts answer', { skip: !live && 'set CLINX_LIVE=1 to run' }, async (t) => {
+  const first = await run('find_laws', { rule: 'both' });
+  if (first.isError) return t.skip('clinx.org does not publish these files yet; run this again after the site is published with them');
+  assert.ok(read(first).matched > 5 && read(first).of_states_in_the_table === 51);
+  const overview = read(await run('state_overview', { state: 'RI' }));
+  assert.ok(overview.where_contract_pharmacies_are.arrangements > 100 && overview.delivery_and_payment_rules.delivery);
+  assert.ok(read(await run('get_bill', { bill_id: 'us-119-hr2290' })).section_by_section.sections.length > 3);
+  for (const topic of ['grants', 'insurance', 'care', 'opioid']) assert.ok(read(await run('health_center_years', { topic })).rows.length > 0, topic);
+  assert.ok(read(await run('health_center_years', { topic: 'report-changes' })).lines_that_no_longer_count_the_same.length > 5);
+});

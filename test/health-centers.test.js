@@ -21,7 +21,7 @@ const DATA = fileURLToPath(new URL('./data', import.meta.url));
 const TODAY = '2026-11-16';
 const now = () => Date.parse(`${TODAY}T12:00:00Z`);
 const SOURCE = 'https://clinx.org/data/';
-const NAMES = ['find_health_centers', 'get_health_center_report', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes'];
+const NAMES = ['find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes'];
 const NEVER = /\b(best|highest|lowest|worst)\b|top |anonymi|de-identified|HIPAA|—|!/i;
 
 /** Tables read from test/data. `unreadable` names the files that answer 404; `asked` collects the name of every file read. */
@@ -54,10 +54,10 @@ const refused = async (name, args) => {
   return result.content[0].text;
 };
 
-test('the five health center tools are listed after the 340B tools, described plainly, and read only', () => {
+test('the six health center tools are listed after the 340B tools, described plainly, and read only', () => {
   const names = TOOLS.map((t) => t.name);
   assert.deepEqual(HEALTH_CENTER_TOOLS.map((t) => t.name), NAMES);
-  assert.deepEqual(names.slice(-9, -4), NAMES);
+  assert.deepEqual(names.slice(-10, -4), NAMES);
   for (const tool of TOOLS.filter((t) => NAMES.includes(t.name))) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.inputSchema.additionalProperties, false);
@@ -66,7 +66,7 @@ test('the five health center tools are listed after the 340B tools, described pl
   for (const name of NAMES) assert.match(INSTRUCTIONS, new RegExp(name));
   assert.match(INSTRUCTIONS, /ranks no health center/);
   assert.doesNotMatch(INSTRUCTIONS, NEVER);
-  assert.equal(SERVER.version, '0.4.0');
+  assert.equal(SERVER.version, '0.5.0');
   assert.match(SERVER.description, /340B/);
   assert.match(SERVER.description, /[Hh]ealth centers/);
 });
@@ -468,7 +468,7 @@ test('about_the_data describes the health center sets, and state_overview points
   assert.doesNotMatch(JSON.stringify(hc), NEVER);
 
   const ri = await out('state_overview', { state: 'RI' });
-  assert.match(ri.health_centers, /find_health_centers and shortage_area_changes with state RI/);
+  assert.match(ri.health_centers, /find_health_centers, health_center_years and shortage_area_changes with state RI/);
   assert.equal((await out('state_overview', { state: 'US' })).health_centers, undefined);
   assert.equal((await out('state_overview', { state: 'FED' })).health_centers, undefined);
 });
@@ -483,7 +483,7 @@ test('a health center file is read only when a health center tool asks for it', 
   assert.deepEqual(asked.filter((name) => name.startsWith('health-centers/')), [HC_FILES.records]);
   await call('get_health_center_report', { health_center: '01E00040', table: 'Table 3A' });
   await call('get_health_center_report', { health_center: '01E00040' });
-  assert.deepEqual(asked.filter((name) => name.startsWith('health-centers/')), [HC_FILES.records, HC_FILES.lines, 'health-centers/records/centers/01e00040.json']);
+  assert.deepEqual(asked.filter((name) => name.startsWith('health-centers/')), [HC_FILES.records, HC_FILES.lines, 'health-centers/records/centers/01e00040.json', HC_FILES.changes]);
   await call('shortage_area_changes', { state: 'RI', show: 'proposed' });
   await call('shortage_area_changes', { state: 'RI', show: 'sites' });
   assert.deepEqual(asked.filter((name) => name.startsWith('health-centers/areas/')), [HC_FILES.areas, 'health-centers/areas/states/ri.json']);

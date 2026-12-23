@@ -5,8 +5,11 @@ of tools for clinics, and its open data comes in two groups.
 
 - **The federal 340B drug pricing program:** the state laws on the books, the bills in Congress
   and the state legislatures, the rules and notices federal agencies publish, the reports that
-  hospitals, health centers and states have filed about 340B, and a calendar of their dates.
-- **Health centers:** what each health center reported to HRSA in the Uniform Data System, HRSA's
+  hospitals, health centers and states have filed about 340B, and a calendar of their dates. It
+  also says which states have a rule on deliveries to contract pharmacies or on what a 340B
+  pharmacy is paid, and where the contract pharmacies are.
+- **Health centers:** what each health center reported to HRSA in the Uniform Data System, how
+  that changed by year, which lines of the report cannot be compared across years, HRSA's
   funding opportunities with their dates, and HRSA's shortage designations and health center
   sites with what changed in the last 365 days.
 
@@ -18,7 +21,7 @@ published as a package yet, so to run your own copy you start it yourself, as sh
 
 Assistants such as Claude can be given "tools": small lookups they may call while answering a
 question. The Model Context Protocol (MCP) is the common way to offer such tools. This is an MCP
-server with twenty of them.
+server with twenty-one of them.
 
 Ask an assistant "which states passed a contract pharmacy law this year?" and, with this server
 connected, it does not have to guess or search the web. It asks the server, gets rows from the
@@ -27,27 +30,59 @@ the link to each official page.
 
 The server holds no data of its own. It reads public files from clinx.org, keeps them in memory
 for an hour, and answers from that copy. The six 340B tables are read when the first question
-arrives. A health center file is read only when a health center question is asked. It only reads. It has no sign-in, no key, no
+arrives. Every other file is read only when a question needs it. It only reads. It has no sign-in, no key, no
 account, and it keeps nothing about who asked what.
 
-## The twenty tools
+## The twenty-one tools
 
-Eleven answer about 340B, five about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
+Eleven answer about 340B, six about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
 
 | Tool | What it answers |
 | --- | --- |
-| `find_laws` | State laws on the books that name 340B, by state, kind or words. |
+| `find_laws` | State laws on the books that name 340B, by state, kind or words. With `rule` it answers by state instead: which states have a delivery rule, a payment rule, both or neither, since when, which rules end and which are under a court order. |
 | `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, dates, the passage that names 340B. |
 | `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. Each comes with its session, because every session numbers its bills from 1 again. |
-| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step. |
+| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
 | `find_notices` | Federal rules, proposed rules and notices that name 340B, by kind of document, role, words, day of publication, or whether comments are still open. |
 | `get_notice` | One rule or notice in full: the agency that wrote it, what it does about 340B, its comment deadline, the day it takes effect and every other day it sets. |
 | `calendar` | Dated steps, hearings, session days and federal dates. With no dates given: what is coming up from today. |
 | `reporting_states` | The states whose law requires 340B reports, grouped by what the public can see, with what is public, where it stands, whether ClinX holds the figures, and the official sources. Filter by state or group. |
 | `find_filings` | Filed reports, by state, year, entity name or 340B ID, entity type, kind of record or form. Short rows with the ClinX page and the official source; says plainly when a list is cut short. |
 | `get_filing` | One filed report in full: every line as filed with its label, unit and amount, which claim counts are withheld and why, how the figures were checked, recorded discrepancies, and the official file's address, size and SHA-256. A very long report comes in parts. |
-| `state_overview` | One place at a glance: a state's laws, its bills by stage and by session, which group of reporting states it is in, how many filed reports ClinX holds for it, and what is next. `FED` gives the federal agencies. |
+| `state_overview` | One place at a glance: a state's laws, its rules on delivery and payment with their start dates, where the contract pharmacies its sites use are, its bills by stage and by session, which group of reporting states it is in, how many filed reports ClinX holds for it, and what is next. `FED` gives the federal agencies. DC and the territories are answered with the rules and the pharmacies only. |
 | `about_the_data` | Where the tables come from, when each was last brought up to date, what the filed reports table holds, what the three health center sets are and the day each was read, what HRSA's marks mean, what ClinX does not do, the licence. |
+
+### Ten questions it was built to answer
+
+Version 0.5.0 began with ten questions a clinic manager or a reporter would ask. Each is asked
+and answered through the real protocol by a test client in `test/ten-questions.test.js`.
+
+| Question | Tool |
+| --- | --- |
+| Can a drug maker limit deliveries to our contract pharmacies in this state, and since when is there a rule? | `state_overview` |
+| Which states have both a delivery rule and a payment rule? | `find_laws` with `rule` |
+| Which of those rules end, or are under a court order? | `find_laws` with `rule` |
+| How did one health center's base grant and COVID-19 money change by year? | `health_center_years`, topic `grants` |
+| How has one health center's patients' insurance changed? | `health_center_years`, topic `insurance` |
+| Does a health center report dental patients, care at schools and prenatal care of its own, year by year? | `health_center_years`, topic `care` |
+| How many health centers here reported no patients on medication for opioid use disorder, and can the years be compared? | `health_center_years`, topic `opioid` |
+| Which lines of the yearly report cannot be compared across years? | `health_center_years`, topic `report-changes` |
+| Where are the contract pharmacies used here, and how many are out of state? | `state_overview` |
+| What does H.R. 2290 do for health centers, and when does each part start? | `get_bill` |
+
+### The rules, the pharmacies and one bill
+
+Three answers come from pages of clinx.org that read the tables with care, and carry what those
+pages print: the source, the day of the data, the page to open and the limits.
+
+- **"Neither listed" is not "none".** It means that ClinX's laws table holds neither rule for the
+  state. A general law on pharmacy payment can still reach a 340B pharmacy.
+- **A date says what kind of date it is:** the day an act took effect, the day the rule begins in
+  the words of the law, the day it was signed, or only the year of the session.
+- **A court order is never left out.** Where one touches a rule, the answer gives its date and
+  whom it covers. ClinX does not track every case, and the answer says so.
+- **The pharmacies are counts of registered contracts** on one day, not of prescriptions or dollars.
+- **H.R. 2290 is a bill.** The answer gives where it stood on the day it was checked.
 
 ### The filed reports
 
@@ -88,13 +123,14 @@ there any differences between its figures?" (`get_filing`).
 
 ### The health center tools
 
-Five tools answer about health centers. Each reads files that ClinX built from a federal
+Six tools answer about health centers. Each reads files that ClinX built from a federal
 agency's own files, and each answer names the agency's file and the day ClinX read it.
 
 | Tool | What it answers |
 | --- | --- |
 | `find_health_centers` | The health centers that have records, by state, by words in the name, city or grant number, or by a year of report. Short rows in the order of the names, each with its key and its ClinX page. |
-| `get_health_center_report` | What one health center reported to HRSA for one year. With no table named: the tables of that year, how many cells each has and how many hold a value or a mark. With a table named: every line of it with HRSA's titles and each value as published. A long table comes in parts. |
+| `get_health_center_report` | What one health center reported to HRSA for one year. With no table named: the tables of that year, how many cells each has and how many hold a value or a mark. With a table named: every line of it with HRSA's titles and each value as published. A long table comes in parts. Where a line does not count the same thing in every year, `across_years` says so. |
+| `health_center_years` | Yearly figures of one health center, a state or the country on one `topic`: `grants`, `insurance`, `care` (dental, school and prenatal), `opioid` (medication for opioid use disorder), or `report-changes` (the lines that cannot be compared across years, with HRSA's words before and after). |
 | `find_funding_opportunities` | HRSA's funding opportunities as Grants.gov lists them, by words, by status (forecasted or posted), only those of the Health Center Program, or those open on a day. With a number such as `HRSA-27-006`, that one in full. |
 | `health_center_calendar` | The dated lines of the health center funding calendar between two days: a notice expected, an application due, an award expected, comments closing, a rule taking effect. Each row links the official page. |
 | `shortage_area_changes` | Shortage designations and health center sites. With no state: the national counts. With a state: its counts by kind and status. With `show`: the designations that changed in the last 365 days, the ones proposed for withdrawal, or the sites added to scope. |
@@ -111,6 +147,10 @@ A few things about these answers are deliberate.
   text a health center typed into a cell is not kept. The answer says which of the two it is.
 - **Some years do not name a health center in every sheet.** Then the table is listed with the
   status `unnamed` and no value is given for it.
+- **A withheld count stays withheld.** A state's total adds up printed counts only. A number that
+  ClinX leaves out on its page is left out here too.
+- **A question that changed says so.** HRSA rewords the lines of its report. The yearly answers
+  say which years cannot be set side by side, and why.
 - **No tool puts health centers in the order of a figure,** and none compares one with another.
   A list is in the order of the names.
 - **A forecast is a forecast.** A date or an amount on a forecasted opportunity is the agency's
@@ -122,7 +162,8 @@ A few things about these answers are deliberate.
 
 Questions to try: "Which health centers in Rhode Island have records, and for which years?"
 (`find_health_centers`); "What did that health center report in Table 3A for 2025?"
-(`get_health_center_report`); "Which HRSA funding opportunities are open today, and when are
+(`get_health_center_report`); "How did its base grant change since 2021?"
+(`health_center_years`); "Which HRSA funding opportunities are open today, and when are
 they due?" (`find_funding_opportunities`); "What health center funding dates fall in December?"
 (`health_center_calendar`); "Which shortage designations in Rhode Island are proposed for
 withdrawal?" (`shortage_area_changes`).
@@ -220,8 +261,9 @@ It listens at `http://127.0.0.1:8340/mcp`, on your computer only. Ask it somethi
 **From files on disk instead of clinx.org.** Set `CLINX_DATA_DIR` to a folder that holds
 `340b-state-laws.json`, `340b-bills.json`, `340b-notices.json` and `340b-events.json`, and
 if you want the filed reports, `340b-state-filings.json` and `340b-reporting-states.json`. The
-last two are read on their own: if either is missing or cannot be read, the other nine tools
-answer as before and the three new ones say the file could not be read.
+last two are read on their own: if either is missing or cannot be read, the tools that need it
+say so and the others answer as before. The same goes for `340b-delivery-and-payment-rules.json`,
+`340b-pharmacy-reach.json`, `hr-2290-sections.json` and the folder `health-centers`.
 
 **The filed reports are read one at a time.** The whole filed reports file is 24 MB, more than
 a small web host will serve as one file. clinx.org also publishes `340b-filings-index.json`
@@ -240,12 +282,14 @@ function, which is how the program on your own computer works with a plain copy 
 | `src/core.js` | The server itself: reads one message, writes one answer. |
 | `src/split.js` | Cuts the filed reports file into an index and one small file for each report. |
 | `src/pages.js` | Where each filed report is shown on clinx.org. |
-| `src/tools.js` | The list of all twenty tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
-| `src/health-center-tools.js` | The five health center tools, and what `about_the_data` says about the health center sets. |
+| `src/tools.js` | The list of all twenty-one tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
+| `src/page-tables.js` | The three small files behind the pages on delivery and payment rules, on where contract pharmacies are and on H.R. 2290, and what the 340B tools say from them. |
+| `src/health-center-tools.js` | The health center tools, and what `about_the_data` says about the health center sets. |
+| `src/year-tools.js` | `health_center_years`, and the note on lines that cannot be compared across years. |
 | `src/medicare-tools.js` | The three Medicare and Medicaid tools, and what `about_the_data` says about their files. |
 | `src/health-centers.js` | The health center files: their names, the shape each is checked for, and when each is read. |
 | `src/inputs.js` | Small helpers both groups of tools share for checking what was asked. |
-| `src/tables.js` | Fetches the six 340B files and keeps them for an hour. Holds a report's lines as text and reads them back only for the report asked for. Hands the health center pieces to the tools. |
+| `src/tables.js` | Fetches the six 340B files and keeps them for an hour. Holds a report's lines as text and reads them back only for the report asked for. Hands the other pieces to the tools. |
 | `src/disk.js` | Reads the table files from a folder instead, for a program on your own computer. |
 | `src/usage.js` | Describes a request by kind, for a host that wants to count what is asked. See below. |
 | `src/stdio.js` | The door for a helper program on your own computer. |
@@ -270,10 +314,10 @@ serves it (a PNG of 1024 by 1024 and the same mark as an SVG). The 2026-07-28 re
 them on every answer. Of the older revisions only 2025-11-25 has a place for them, in the
 handshake; a client that agrees an earlier one is told the name, title and version as before.
 
-Version 0.4.0 adds the three Medicare and Medicaid tools.
+What each version added is in [CHANGELOG.md](CHANGELOG.md).
 
 On 15 November 2026 Claude Code 2.1.306 was pointed at the server. It opened with
-`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty now). Those exact messages are now
+`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty-one now). Those exact messages are now
 one of the tests. A whole question asked through an assistant, start to finish, has not been
 tried yet; nor has any other client.
 
@@ -334,12 +378,13 @@ The copy at clinx.org/mcp is counted this way and no other. The site's
 
 ## Tests
 
-    npm test          # 130 tests and 3 live checks that are skipped, no network
-    npm run test:live # three checks against the published files at clinx.org
+    npm test          # 151 tests and 4 live checks that are skipped, no network
+    npm run test:live # four checks against the published files at clinx.org
 
 Every pull request runs `npm test` and `npm run check:public-text` (`.github/workflows/checks.yml`).
 
-The tests cover both protocol eras, every tool, every kind of mistaken input, a health center
+The tests cover both protocol eras, every tool, the ten questions above asked by a test client,
+every kind of mistaken input, a health center
 file that cannot be read (its tool says so and the others go on answering), what a host is
 told about a request and what it is not, the helper program
 started and driven as an app would drive it, and the web door both as a function and as a real
@@ -349,10 +394,12 @@ server on a local port.
 
 - It is not published as a package, so there is no one-line install.
 - For 340B it answers from the state law, bills, federal notices, calendar, filed reports and
-  reporting states tables. The registry tables are not offered yet, and the drug rows of a report are
+  reporting states tables. Of the registry it has the count of contract pharmacies by state, not the
+  sites or the pharmacies by name, and the drug rows of a report are
   given as lines of that report, not as a separate search.
-- Federal notices go back to January 2025. Court cases, and which drug makers an agency has
-  approved for the rebate pilot, are not in the tables.
+- Federal notices go back to January 2025. There is no table of court cases: an order ClinX found
+  on a state's delivery or payment rule is given with that rule. Which drug makers an agency has
+  approved for the rebate pilot is not in the tables.
 - Health center records are held for the states ClinX has read so far; `find_health_centers`
   says which. A health center's sites and the ZIP codes of its patients are on its ClinX page
   and in its file, and no tool gives them yet. The Federal Register documents of the funding

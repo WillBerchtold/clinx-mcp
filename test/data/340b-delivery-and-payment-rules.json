@@ -1,0 +1,403 @@
+{
+ "about": "Two kinds of state 340B rule, for the 50 states and the District of Columbia. A delivery rule says that a drug maker may not deny or restrict 340B drugs going to a pharmacy under contract with a hospital or clinic. A payment rule says that an insurer, a pharmacy benefit manager or both may not pay a pharmacy less or treat it differently because of 340B. In some states the payment rule binds only the pharmacy benefit manager.",
+ "read_on": "2026-12-22",
+ "courts_read_on": "2026-12-22",
+ "page": "/laws/delivery-and-payment/",
+ "file": "/data/340b-delivery-and-payment-rules.csv",
+ "limits": [
+  "\"Neither listed\" means that ClinX's laws table holds neither rule. It does not mean that the state has none: a general law on pharmacy payment can also reach a 340B pharmacy.",
+  "The date is that of the first law with the rule. Many payment rules reach only contracts made or renewed from a certain day.",
+  "ClinX does not track every court case. The orders here were looked for on 22 December 2026 and cover those who sued. A state with no order listed can still have one.",
+  "The rows say what the laws say. They do not show whether anyone enforces a rule, or what any plan pays.",
+  "This is a reading of the laws, not legal advice."
+ ],
+ "states": [
+  {
+   "state": "AK",
+   "name": "Alaska",
+   "rules": "neither listed",
+   "delivery": null,
+   "payment": null,
+   "known": "ClinX could not read an act of 2024 (HB 226), because the legislature’s site refused the request. The state’s bulletin on the act does not name 340B.",
+   "page": "/laws/delivery-and-payment/"
+  },
+  {
+   "state": "AR",
+   "name": "Arkansas",
+   "rules": "both",
+   "delivery": {
+    "since": "2021-05-03",
+    "since_is": "the day it was signed; the saved page prints no start date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "ar-2021-hb1881"
+    ]
+   },
+   "payment": {
+    "since": "2021-05-03",
+    "since_is": "the day it was signed; the saved page prints no start date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "ar-2021-hb1881"
+    ]
+   },
+   "court_note": "A federal appeals court let the state's delivery rule stand in 2024.",
+   "page": "/laws/ar/"
+  },
+  {
+   "state": "CA",
+   "name": "California",
+   "rules": "payment only",
+   "delivery": null,
+   "payment": {
+    "since": "2023-10-07",
+    "since_is": "the day it was signed; the saved page prints no start date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "ca-2023-sb786"
+    ]
+   },
+   "page": "/laws/ca/"
+  },
+  {
+   "state": "DC",
+   "name": "District of Columbia",
+   "rules": "neither listed",
+   "delivery": null,
+   "payment": null,
+   "known": "ClinX's search found no state law that names the program.",
+   "page": "/laws/delivery-and-payment/"
+  },
+  {
+   "state": "KS",
+   "name": "Kansas",
+   "rules": "neither listed",
+   "delivery": null,
+   "payment": null,
+   "known": "The 2024 budget (SB 28) told the attorney general to spend money \"to enforce the provisions of the Kansas consumer protection act against a manufacturer\" that does certain things. The first is: \"Deny, restrict, prohibit or otherwise interfere with the acquisition of a 340B drug by or delivery of a 340B drug to a pharmacy that is under contract with a 340B-covered entity\". It held for two budget years, and the second ended on 30 June 2026.",
+   "page": "/laws/delivery-and-payment/"
+  },
+  {
+   "state": "KY",
+   "name": "Kentucky",
+   "rules": "payment only",
+   "delivery": null,
+   "payment": {
+    "since": "2020-03-27",
+    "since_is": "the day the rule begins, in the words of the law",
+    "covers_less": "It binds what Medicaid pays in managed care, as far as the federal agency allows. It sets no rule for commercial insurers.",
+    "laws": [
+     "ky-2020-sb50"
+    ]
+   },
+   "hard_to_place": [
+    {
+     "law_id": "ky-2020-sb50",
+     "counted_as": "Payment rule",
+     "why": "It binds what Medicaid pays in managed care, as far as the federal agency allows. It sets no rule for commercial insurers.",
+     "words": "to the extent allowable by the Centers for Medicare and Medicaid Services",
+     "at": "SB 50 (2020), section 3(1)"
+    }
+   ],
+   "page": "/laws/ky/"
+  },
+  {
+   "state": "MA",
+   "name": "Massachusetts",
+   "rules": "neither listed",
+   "delivery": null,
+   "payment": null,
+   "known": "ClinX's search found no state law that names the program.",
+   "page": "/laws/delivery-and-payment/"
+  },
+  {
+   "state": "MN",
+   "name": "Minnesota",
+   "rules": "both",
+   "delivery": {
+    "since": "2024-05-24",
+    "since_is": "the day it was signed; the saved page prints no start date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "ends": "2027-07-01",
+    "laws": [
+     "mn-2024-hf4757"
+    ]
+   },
+   "payment": {
+    "since": "2019-07-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "mn-2019-sf278"
+    ]
+   },
+   "hard_to_place": [
+    {
+     "law_id": "mn-2019-sf278",
+     "counted_as": "Payment rule",
+     "why": "A manager that works for a Medicaid plan may still pay less for 340B drugs.",
+     "words": "at a lower rate for any prescription drug purchased by the entity or pharmacy through the federal 340B Drug Pricing Program",
+     "at": "Minn. Stat. 62W.07(f)"
+    }
+   ],
+   "page": "/laws/mn/"
+  },
+  {
+   "state": "MT",
+   "name": "Montana",
+   "rules": "payment only",
+   "delivery": null,
+   "payment": {
+    "since": "2019",
+    "since_is": "the year of the session; the saved page prints no date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "mt-2019-ch215",
+     "mt-2021-ch501"
+    ]
+   },
+   "other_end_dates": [
+    {
+     "rule": "payment",
+     "day": "2029-06-01",
+     "what": "One part of the payment rule: the ban on requiring a 340B marker on a claim. The rest stays.",
+     "law_id": "mt-2021-ch501"
+    }
+   ],
+   "hard_to_place": [
+    {
+     "law_id": "mt-2019-ch215",
+     "counted_as": "Payment rule",
+     "why": "It protects a \"federally certified health entity\", and the page ClinX saved does not say what that is. A Montana act of 2025 (HB 740) uses the same words for a 340B covered entity.",
+     "words": "A patient eligible to receive drugs under an agreement covered by 42 U.S.C. 256b may not be discriminated against",
+     "at": "MCA 33-22-180(2)"
+    }
+   ],
+   "page": "/laws/mt/"
+  },
+  {
+   "state": "NH",
+   "name": "New Hampshire",
+   "rules": "payment only",
+   "delivery": null,
+   "payment": {
+    "since": "2024-09-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "nh-2024-ch171"
+    ]
+   },
+   "page": "/laws/nh/"
+  },
+  {
+   "state": "NC",
+   "name": "North Carolina",
+   "rules": "payment only",
+   "delivery": null,
+   "payment": {
+    "since": "2021-10-01",
+    "since_is": "the day the act took effect",
+    "about_the_date": "For contracts made from that day",
+    "covers_less": "It covers critical access hospitals, rural referral centers and sole community hospitals, with health centers and some other clinics. It leaves out disproportionate share, children's and cancer hospitals. The act of 2025 keeps the same list.",
+    "laws": [
+     "nc-2021-s257",
+     "nc-2025-s479"
+    ]
+   },
+   "other_end_dates": [
+    {
+     "rule": "payment",
+     "day": "2031-06-30",
+     "what": "The part on what Medicaid managed care pays. ClinX reads the date as 2031: the act changes an old year to a new one, and ClinX's plain-text copy prints both.",
+     "law_id": "nc-2025-s479"
+    }
+   ],
+   "hard_to_place": [
+    {
+     "law_id": "nc-2021-s257",
+     "counted_as": "Payment rule",
+     "why": "It covers critical access hospitals, rural referral centers and sole community hospitals, with health centers and some other clinics. It leaves out disproportionate share, children's and cancer hospitals. The act of 2025 keeps the same list.",
+     "words": "Any entity defined in 42 U.S.C. § 256b(a)(4)(A)",
+     "at": "G.S. 58-56A-1(2)"
+    }
+   ],
+   "page": "/laws/nc/"
+  },
+  {
+   "state": "ND",
+   "name": "North Dakota",
+   "rules": "both",
+   "delivery": {
+    "since": "2025",
+    "since_is": "the year of the session; the saved page prints no date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "nd-2025-hb1473"
+    ]
+   },
+   "payment": {
+    "since": "2021",
+    "since_is": "the year of the session; the saved page prints no date",
+    "about_the_date": "No start date on the page ClinX saved",
+    "laws": [
+     "nd-2021-hb1492"
+    ]
+   },
+   "court_note": "In April 2026 a federal court barred the state from enforcing its delivery rule against AbbVie and the members of PhRMA. A drug maker's filing at the Supreme Court says that an appeals court put that order on hold on 17 August 2026. ClinX has not seen the appeals court's order, so ClinX does not list this rule as under a court order.",
+   "page": "/laws/nd/"
+  },
+  {
+   "state": "OK",
+   "name": "Oklahoma",
+   "rules": "both",
+   "delivery": {
+    "since": "2025-11-01",
+    "since_is": "the day the act took effect",
+    "court_order": "2025-10-31",
+    "laws": [
+     "ok-2025-hb2048"
+    ]
+   },
+   "payment": {
+    "since": "2025-11-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "ok-2025-hb2048"
+    ]
+   },
+   "hard_to_place": [
+    {
+     "law_id": "ok-2025-hb2048",
+     "counted_as": "Delivery rule",
+     "why": "The act is on the books, so ClinX counts it. A federal court has told the attorney general not to enforce its delivery rule against the drug makers that sued, while their cases are open. The payment rule is not touched.",
+     "words": "ENJOINS the Attorney General from enforcing 36 O.S. §§ 5403, 5404(B) against Plaintiffs while these cases are pending",
+     "at": "U.S. District Court, W.D. Oklahoma, No. CIV-25-726-PRW, order of 31 October 2025, page 26"
+    }
+   ],
+   "court_note": "The order of 31 October 2025 binds the attorney general. It covers AbbVie, Novartis and AstraZeneca, while their cases are open.",
+   "page": "/laws/ok/"
+  },
+  {
+   "state": "RI",
+   "name": "Rhode Island",
+   "rules": "both",
+   "delivery": {
+    "since": "2025-10-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "ri-2025-s114"
+    ]
+   },
+   "payment": {
+    "since": "2025-10-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "ri-2025-s114"
+    ]
+   },
+   "page": "/laws/ri/"
+  },
+  {
+   "state": "TN",
+   "name": "Tennessee",
+   "rules": "both",
+   "delivery": {
+    "since": "2025-07-01",
+    "since_is": "the day the rule begins, in the words of the law",
+    "covers_less": "It leaves alone any limit on deliveries that was in place on or before 1 June 2025.",
+    "laws": [
+     "tn-2025-sb1414"
+    ]
+   },
+   "payment": {
+    "since": "2021-07-01",
+    "since_is": "the day the act took effect",
+    "laws": [
+     "tn-2021-hb1398"
+    ]
+   },
+   "hard_to_place": [
+    {
+     "law_id": "tn-2025-sb1414",
+     "counted_as": "Delivery rule",
+     "why": "It leaves alone any limit on deliveries that was in place on or before 1 June 2025.",
+     "words": "does not apply to any requirements, prohibitions, limitations, or restrictions in place on or before June 1, 2025",
+     "at": "Tenn. Code Ann. 47-18-136(c)"
+    }
+   ],
+   "page": "/laws/tn/"
+  },
+  {
+   "state": "TX",
+   "name": "Texas",
+   "rules": "neither listed",
+   "delivery": null,
+   "payment": null,
+   "known": "Has a 340B law of another kind, on the contract for health care in state prisons.",
+   "page": "/laws/tx/"
+  },
+  {
+   "state": "VT",
+   "name": "Vermont",
+   "rules": "both",
+   "delivery": {
+    "since": "2025-06-11",
+    "since_is": "the day the rule begins, in the words of the law",
+    "laws": [
+     "vt-2025-h266"
+    ]
+   },
+   "payment": {
+    "since": "2023-01-01",
+    "since_is": "the day the act took effect",
+    "about_the_date": "For contracts made from that day",
+    "laws": [
+     "vt-2022-h353",
+     "vt-2024-h233"
+    ]
+   },
+   "other_end_dates": [
+    {
+     "rule": "payment",
+     "day": "2029-07-01",
+     "what": "The older copy of the payment rule. This act wrote the rule into a new chapter, which has no end date.",
+     "law_id": "vt-2024-h233"
+    }
+   ],
+   "page": "/laws/vt/"
+  },
+  {
+   "state": "WV",
+   "name": "West Virginia",
+   "rules": "both",
+   "delivery": {
+    "since": "2024-06-06",
+    "since_is": "the day the act took effect",
+    "court_order": "2024-12-17",
+    "laws": [
+     "wv-2024-sb325"
+    ]
+   },
+   "payment": {
+    "since": "2019-02-26",
+    "since_is": "the day the act took effect",
+    "about_the_date": "For contracts from 1 July 2019",
+    "laws": [
+     "wv-2019-sb489",
+     "wv-2021-hb2263",
+     "wv-2022-hb4112"
+    ]
+   },
+   "hard_to_place": [
+    {
+     "law_id": "wv-2024-sb325",
+     "counted_as": "Delivery rule",
+     "why": "The act is on the books, so ClinX counts it. A federal court has told the state not to enforce it against those who sued, two drug makers and a trade group of drug makers, while their cases are open.",
+     "words": "While these cases are pending, Defendants are enjoined from enforcing West Virginia Code § 60A-8-6a against the Plaintiffs.",
+     "at": "U.S. District Court, S.D. West Virginia, No. 2:24-cv-00271, order of 17 December 2024"
+    }
+   ],
+   "court_note": "The order of 17 December 2024 covers Novartis, AbbVie and PhRMA, a trade group of drug makers, while their cases are open. On 28 May 2026 the full appeals court decided to hear the case again, and ClinX has found no ruling from it.",
+   "page": "/laws/wv/"
+  }
+ ]
+}
