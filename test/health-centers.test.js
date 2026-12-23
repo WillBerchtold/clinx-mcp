@@ -21,7 +21,7 @@ const DATA = fileURLToPath(new URL('./data', import.meta.url));
 const TODAY = '2026-11-16';
 const now = () => Date.parse(`${TODAY}T12:00:00Z`);
 const SOURCE = 'https://clinx.org/data/';
-const NAMES = ['find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes'];
+const NAMES = ['find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'health_center_picture', 'poverty_level'];
 const NEVER = /\b(best|highest|lowest|worst)\b|top |anonymi|de-identified|HIPAA|—|!/i;
 
 /** Tables read from test/data. `unreadable` names the files that answer 404; `asked` collects the name of every file read. */
@@ -54,10 +54,10 @@ const refused = async (name, args) => {
   return result.content[0].text;
 };
 
-test('the six health center tools are listed after the 340B tools, described plainly, and read only', () => {
+test('the eight health center tools are listed after the 340B tools, described plainly, and read only', () => {
   const names = TOOLS.map((t) => t.name);
   assert.deepEqual(HEALTH_CENTER_TOOLS.map((t) => t.name), NAMES);
-  assert.deepEqual(names.slice(-10, -4), NAMES);
+  assert.deepEqual(names.slice(-12, -4), NAMES);
   for (const tool of TOOLS.filter((t) => NAMES.includes(t.name))) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.inputSchema.additionalProperties, false);
@@ -66,7 +66,7 @@ test('the six health center tools are listed after the 340B tools, described pla
   for (const name of NAMES) assert.match(INSTRUCTIONS, new RegExp(name));
   assert.match(INSTRUCTIONS, /ranks no health center/);
   assert.doesNotMatch(INSTRUCTIONS, NEVER);
-  assert.equal(SERVER.version, '0.5.0');
+  assert.equal(SERVER.version, '0.6.0');
   assert.match(SERVER.description, /340B/);
   assert.match(SERVER.description, /[Hh]ealth centers/);
 });
@@ -570,9 +570,9 @@ test('health center questions are counted by kind only: no typed word, no key, a
   const tables = localTables({ folder: DATA, now });
   const message = ask('get_health_center_report', { health_center: '010120', table: 'Table 3A', text: 'total' });
   const counted = describeRequest(message, await handle(message, tables));
-  assert.deepEqual(counted, { method: 'tools/call', tool: 'get_health_center_report', outcome: 'answered', place: '', filters: 'health_center table text', looked_up: '', client: '', version: '' });
+  assert.deepEqual(counted, { method: 'tools/call', tool: 'get_health_center_report', outcome: 'answered', place: '', filters: 'health_center table text', looked_up: '', client: '', version: '', door: 'full' });
   const areas = ask('shortage_area_changes', { state: 'RI', show: 'recent', kind: 'mua', text: 'providence' });
-  assert.deepEqual(describeRequest(areas, await handle(areas, tables)), { method: 'tools/call', tool: 'shortage_area_changes', outcome: 'answered', place: 'RI', filters: 'kind=mua show=recent text', looked_up: '', client: '', version: '' });
+  assert.deepEqual(describeRequest(areas, await handle(areas, tables)), { method: 'tools/call', tool: 'shortage_area_changes', outcome: 'answered', place: 'RI', filters: 'kind=mua show=recent text', looked_up: '', client: '', version: '', door: 'full' });
   const down = tablesWith({ unreadable: [HC_FILES.opportunities] });
   const funding = ask('find_funding_opportunities', { health_center_program: true });
   assert.equal(describeRequest(funding, await handle(funding, down)).outcome, 'tables unreachable');

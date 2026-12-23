@@ -26,6 +26,7 @@ test('a tool call: the tool, the place, the filters by name, and whether it was 
     looked_up: '',
     client: 'claude-code',
     version: '2026-07-28',
+    door: 'full',
   });
   const notices = await call('find_notices', { open_for_comment: true, type: 'Proposed Rule', from: '2026-01-01' });
   assert.equal(notices.filters, 'from open_for_comment=true type=Proposed Rule');
@@ -53,7 +54,7 @@ test('what was typed freely never gets in: words, dates, limits, ids that were n
   for (const row of rows) {
     const text = JSON.stringify(row);
     for (const piece of ['Jane', 'Doe', '555', 'jane@', 'example.org', '2027-01-15', '2027-02-15']) assert.ok(!text.includes(piece), `${piece} in ${text}`);
-    assert.deepEqual(Object.keys(row), Object.keys(NOT_A_REQUEST), 'always the same eight fields, nothing more');
+    assert.deepEqual(Object.keys(row), Object.keys(NOT_A_REQUEST), 'always the same nine fields, nothing more');
   }
   assert.equal(rows[0].place, '');
   assert.equal(rows[1].filters, 'kind stage', 'a value that is not one of the listed choices is not kept');

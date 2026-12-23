@@ -56,6 +56,13 @@ test('medicare_health_center_rate: every year from 2020, each stated in its quot
     if (i > 0 && r.update_percent_stated_by_cms) assert.ok(Math.abs(Number(r.change_percent) - Number(r.update_percent_stated_by_cms)) <= 0.1);
   });
   assert.equal(a.rates[0].change_percent, undefined);
+  const said = (rows) => `CMS gives Medicare’s national base rate per visit for health centers as ${rows.map((r) => `$${r.base_rate_usd} for ${r.year}`).join(' and ')}.`;
+  assert.equal(a.answer, said(a.rates.slice(-2)));
+  for (const r of a.rates) {
+    const one = await out('medicare_health_center_rate', { year: r.year });
+    assert.equal(one.answer, said([r]));
+    assert.equal(Object.keys(one)[0], 'answer');
+  }
   assert.match(a.note, /Not billing, coding or legal advice/);
   assert.doesNotMatch(JSON.stringify(a), NEVER);
 });
