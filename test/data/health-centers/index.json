@@ -1,5 +1,5 @@
 {
- "about": "The three sets of public health center information on ClinX, with the day each was read from the agency’s files. The counts are counts of rows in those files on that day.",
+ "about": "The three sets of public health center information on ClinX, with the day each was read from the agency’s files. The counts are counts of rows in those files on that day. Under years is what is made from the first set by year.",
  "records": {
   "what": "What each health center reported to HRSA in the Uniform Data System, as HRSA publishes it in one workbook for each year.",
   "source": "HRSA, Health Center Program Uniform Data System, awardee workbooks",
@@ -132,6 +132,28 @@
   },
   "page": "/health-centers/shortage-areas/",
   "files": "/data/health-centers/areas/"
+ },
+ "years": {
+  "what": "Figures by year for one health center, a state or the country, made from the same reports: grants, insurance, dental care, care at schools, prenatal care and medication for opioid use disorder. With them, which lines of the report cannot be compared across years.",
+  "years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "latest_year": 2025,
+  "read_on": "2026-11-16",
+  "source": "HRSA, Health Center Program Uniform Data System, awardee workbooks",
+  "pages": [
+   "/health-centers/federal-grants/",
+   "/health-centers/insurance/",
+   "/health-centers/care/",
+   "/health-centers/opioid-use-disorder/",
+   "/health-centers/report-changes/"
+  ],
+  "files": "/data/health-centers/years/",
+  "changes": "/data/health-centers/report/changes.json"
  },
  "home": "/health-centers/"
 }

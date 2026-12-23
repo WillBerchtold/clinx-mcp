@@ -502,7 +502,7 @@ test('state_overview: which group of reporting states, and how many filings are 
 
 test('about_the_data: describes the filings table, the grouping, the small-count rule and that every figure is as filed', async () => {
   const about = await out('about_the_data');
-  assert.deepEqual(about.counts, { laws: 5, bills: 14, notices: 5, calendar_dates: 84 }, 'the counts of the first four tables are unchanged');
+  assert.deepEqual(about.counts, { laws: 5, bills: 15, notices: 5, calendar_dates: 88 }, 'the counts of the first four tables are unchanged');
   assert.equal(about.filings.records, 55);
   assert.equal(about.filings.lines, 3321);
   assert.deepEqual(about.filings.states, ['ID', 'MN', 'RI', 'VT']);

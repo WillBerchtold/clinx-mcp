@@ -549,6 +549,42 @@
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5256ih/html/BILLS-119hr5256ih.htm",
    "status_updated": "2025-09-24",
    "retrieved": "2026-11-15"
+  },
+  {
+   "bill_id": "us-119-hr2290",
+   "jurisdiction": "US",
+   "session": "119th Congress",
+   "session_end": "2027-01-03",
+   "bill": "H.R. 2290",
+   "title": "World War II Women's Memorial Location Act",
+   "official_title": "To provide that the memorial to commemorate the sacrifice and service of the women who worked on the home front to support the efforts of the United States military during World War II may be located on the National Mall, and for other purposes.",
+   "role": "part",
+   "kinds": [
+    "medicaid"
+   ],
+   "summary": "In its rules for what Medicaid managed care plans pay pharmacies, would keep the payment for the ingredient cost of a 340B drug at or below that drug's price in the national survey of pharmacy costs (NADAC). The rules would apply to plan contracts that start 18 months or more after the bill becomes law. An exception for some providers, health centers among them, covers the main pricing rule but not this limit.",
+   "names_program_in": [
+    "text"
+   ],
+   "text_mentions": 1,
+   "quote": "… ingredient cost payment is made for a drug purchased by a covered entity (as defined in subsection (a)(5)(B)), and such drug was subject to an agreement under section 340B of the Public Health Service Act, the ingredient cost payment shall not exceed the applicable national average drug acquisition cost benchmark (as determined under …",
+   "introduced_date": "2025-03-24",
+   "sponsor": "Rep. Dingell, Debbie [D-MI-6]",
+   "cosponsors": 42,
+   "committees": "Senate Energy and Natural Resources Committee; House Natural Resources Committee",
+   "stage": "Passed both chambers",
+   "stage_date": "2026-12-20",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-20",
+   "latest_action": "Senate agreed to the House amendments to Senate amendments 1 and 3 to H.R. 2290 by Voice Vote.",
+   "law": "",
+   "same_as": "S. 1088",
+   "bill_url": "https://www.congress.gov/bill/119th-congress/house-bill/2290",
+   "text_version": "Engrossed Amendment House",
+   "text_date": "",
+   "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2290eah/html/BILLS-119hr2290eah.htm",
+   "status_updated": "2026-12-22",
+   "retrieved": "2026-12-22"
   }
  ]
 }
