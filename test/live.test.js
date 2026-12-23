@@ -98,3 +98,12 @@ test('the published yearly figures, rules and pharmacy counts answer', { skip: !
   for (const topic of ['grants', 'insurance', 'care', 'opioid']) assert.ok(read(await run('health_center_years', { topic })).rows.length > 0, topic);
   assert.ok(read(await run('health_center_years', { topic: 'report-changes' })).lines_that_no_longer_count_the_same.length > 5);
 });
+
+// The files behind version 0.6.0 reach clinx.org when the site is next published with them. Until then this skips.
+test('the published poverty guidelines, pictures and table of who can act answer', { skip: !live && 'set CLINX_LIVE=1 to run' }, async (t) => {
+  const first = await run('when_a_law_is_broken', { state: 'ND' });
+  if (first.isError) return t.skip('clinx.org does not publish these files yet; run this again after the site is published with them');
+  assert.match(read(first).answer, /reported to be on hold/);
+  assert.ok(read(await run('poverty_level', { people: 4, income: 1150, paid: 'every two weeks' })).figures.guideline >= 33000);
+  assert.equal(read(await run('health_center_picture', { health_center: '010580' })).figures.grant_number, 'H80CS00057');
+});

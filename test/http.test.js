@@ -113,10 +113,14 @@ test('the real local server answers over this computer\'s network', async (t) =>
 
   const listed = await call({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: { _meta: META } }, { 'mcp-protocol-version': '2026-07-28', 'mcp-method': 'tools/list' });
   assert.equal(listed.status, 200);
-  assert.equal((await listed.json()).result.tools.length, 21);
+  assert.equal((await listed.json()).result.tools.length, 25);
 
   const called = await call({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'calendar', arguments: { state: 'IL' } } });
   assert.equal((await called.json()).result.isError, false);
+
+  // The short door is the same server at a second address.
+  const clinic = await fetch(`${at}/clinic`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 5, method: 'tools/list' }) });
+  assert.equal((await clinic.json()).result.tools.length, 5);
 
   assert.equal((await fetch(at)).status, 405);
   assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 404);

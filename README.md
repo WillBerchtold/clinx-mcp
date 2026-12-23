@@ -14,14 +14,15 @@ of tools for clinics, and its open data comes in two groups.
   sites with what changed in the last 365 days.
 
 **Status: running at `https://clinx.org/mcp` since 15 November 2026.** Give that address to an
-assistant that accepts connectors (MCP servers); there is no key and no account. It is not
+assistant that accepts connectors (MCP servers); there is no key and no account. A second address,
+`https://clinx.org/mcp/clinic`, has five tools with short answers (see "The short door" below). It is not
 published as a package yet, so to run your own copy you start it yourself, as shown below.
 
 ## What it is, in plain words
 
 Assistants such as Claude can be given "tools": small lookups they may call while answering a
 question. The Model Context Protocol (MCP) is the common way to offer such tools. This is an MCP
-server with twenty-one of them.
+server with twenty-five of them.
 
 Ask an assistant "which states passed a contract pharmacy law this year?" and, with this server
 connected, it does not have to guess or search the web. It asks the server, gets rows from the
@@ -33,14 +34,59 @@ for an hour, and answers from that copy. The six 340B tables are read when the f
 arrives. Every other file is read only when a question needs it. It only reads. It has no sign-in, no key, no
 account, and it keeps nothing about who asked what.
 
-## The twenty-one tools
+## The twenty-five tools
 
-Eleven answer about 340B, six about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
+Four give a finished answer to a question a clinic asks. Eleven answer about 340B, six about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
+
+### Four finished answers
+
+The other tools give rows, and the assistant puts an answer together. These four do the lookup and the
+arithmetic here, so that an assistant with little room only has to repeat what it is given.
+
+| Tool | What it answers |
+| --- | --- |
+| `rebate_cash` | How much of a clinic's cash is out while a 340B rebate is on its way: from two monthly totals, or from up to ten drugs, and the days. The totals keep each drug's 340B price inside the clinic. The link opens the page with the same boxes filled in. |
+| `poverty_level` | A family's yearly income, and what percent of the federal poverty guideline it is, for the 48 states and DC, Alaska or Hawaii; and whether it is at or under 100, 138 and 200 percent. |
+| `health_center_picture` | Where one health center's patients live: the ZIP codes that hold most of them, the first three with their printed counts, how many other health centers report patients from there, and what changed. By name, grant number, place or ZIP code. |
+| `when_a_law_is_broken` | For a state's 340B laws: may the clinic sue, may the pharmacy sue, which agency the law names, the amounts, where a complaint goes, and where the courts stand. |
+
+Each answer has the same parts: `answer`, a few plain sentences to read out as they are; `figures`, the
+same numbers in a small flat list; `page`, where a person can check it; `source`; and `note`, where one
+more sentence is needed.
+
+- **The sums are the pages' own.** The files `src/rebate-cash-*.js` and `src/sliding-fee-*.js` are made
+  from the site's TypeScript by a script there, and a test there fails when they differ.
+- **The sentences are the pages' own.** What is said of a health center or a law is read from a
+  file the site writes from the same source as the page.
+- **What was not given is said.** `rebate_cash` names each box it filled in itself.
+- **"Not said" is not "no".** A law that does not say who may sue is told that way.
+- **What limits an answer about a law is never cut:** what a suit can win or why there is none, and whose complaints an
+  office takes. In a long answer the agencies are only named, and the page has the other amounts.
+- **Where the courts stand is always there,** also in `get_law`: who can act on a law is not given when
+  the standing cannot be read.
+- **A full name never gives another health center.** It is read with or without The, Inc., LLC or Corp., and with HRSA's short forms
+  (Hlth, Ctr, Svcs). A full name that is not held is said to be missing. When the words fit one center but are not enough to
+  know it by, it is named with its grant number, and its picture is not given. A test asks for all 1,377 by the name HRSA prints.
+- **A ZIP code names every health center** that reported patients from it, up to twelve. Past that the first six are named, and
+  the link opens the page that lists them all.
+- **No share as a number and no total** stands beside a health center's ZIP codes, because HRSA withholds counts of
+  1 to 15 patients.
+- **`poverty_level` does not say what a clinic charges.** Each clinic has its own schedule. Send
+  it numbers only, never a name or anything else about a person.
+
+### The short door
+
+An assistant reads the whole list of its tools again with each question. The list of all twenty-five is about
+8,400 tokens. At `/mcp/clinic` the same server lists five, about 1,460 tokens, with a shorter introduction: the four above
+and `medicare_health_center_rate`. A usual answer of the four is under 300 tokens. Cash worked out from drugs takes about 350,
+and Medicare's rate for a year about 470. Tests hold the list to 1,800 and an answer of the four to 450.
+
+### The tools about 340B
 
 | Tool | What it answers |
 | --- | --- |
 | `find_laws` | State laws on the books that name 340B, by state, kind or words. With `rule` it answers by state instead: which states have a delivery rule, a payment rule, both or neither, since when, which rules end and which are under a court order. |
-| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, dates, the passage that names 340B. |
+| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, who can act and where the courts stand, dates, the passage that names 340B. |
 | `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. Each comes with its session, because every session numbers its bills from 1 again. |
 | `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
 | `find_notices` | Federal rules, proposed rules and notices that name 340B, by kind of document, role, words, day of publication, or whether comments are still open. |
@@ -123,7 +169,7 @@ there any differences between its figures?" (`get_filing`).
 
 ### The health center tools
 
-Six tools answer about health centers. Each reads files that ClinX built from a federal
+Six tools answer about health centers in rows. Each reads files that ClinX built from a federal
 agency's own files, and each answer names the agency's file and the day ClinX read it.
 
 | Tool | What it answers |
@@ -253,7 +299,7 @@ For Claude Code:
 
     node src/serve.js
 
-It listens at `http://127.0.0.1:8340/mcp`, on your computer only. Ask it something with `curl`:
+It listens at `http://127.0.0.1:8340/mcp` and `http://127.0.0.1:8340/mcp/clinic`, on your computer only. Ask it something with `curl`:
 
     curl -s http://127.0.0.1:8340/mcp -H 'content-type: application/json' \
       -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"state_overview","arguments":{"state":"RI"}}}'
@@ -263,7 +309,8 @@ It listens at `http://127.0.0.1:8340/mcp`, on your computer only. Ask it somethi
 if you want the filed reports, `340b-state-filings.json` and `340b-reporting-states.json`. The
 last two are read on their own: if either is missing or cannot be read, the tools that need it
 say so and the others answer as before. The same goes for `340b-delivery-and-payment-rules.json`,
-`340b-pharmacy-reach.json`, `hr-2290-sections.json` and the folder `health-centers`.
+`340b-pharmacy-reach.json`, `hr-2290-sections.json`, `340b-when-broken.json`, `poverty-guidelines.json` and the folder
+`health-centers`.
 
 **The filed reports are read one at a time.** The whole filed reports file is 24 MB, more than
 a small web host will serve as one file. clinx.org also publishes `340b-filings-index.json`
@@ -279,16 +326,19 @@ function, which is how the program on your own computer works with a plain copy 
 
 | File | What it does |
 | --- | --- |
-| `src/core.js` | The server itself: reads one message, writes one answer. |
+| `src/core.js` | The server itself: reads one message, writes one answer. Holds the two doors and what each lists. |
 | `src/split.js` | Cuts the filed reports file into an index and one small file for each report. |
 | `src/pages.js` | Where each filed report is shown on clinx.org. |
-| `src/tools.js` | The list of all twenty-one tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
-| `src/page-tables.js` | The three small files behind the pages on delivery and payment rules, on where contract pharmacies are and on H.R. 2290, and what the 340B tools say from them. |
+| `src/clinic-tools.js` | The four tools that give a finished answer. |
+| `src/rebate-cash-*.js`, `src/sliding-fee-*.js` | The sums and words of two pages of clinx.org, made from the site's files. Not edited here. |
+| `src/tools.js` | The list of all twenty-five tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
+| `src/page-tables.js` | The five small files behind the pages on delivery and payment rules, on where contract pharmacies are, on H.R. 2290, on who can act when a law is broken and on the poverty guidelines, and what the 340B tools say from them. |
 | `src/health-center-tools.js` | The health center tools, and what `about_the_data` says about the health center sets. |
 | `src/year-tools.js` | `health_center_years`, and the note on lines that cannot be compared across years. |
 | `src/medicare-tools.js` | The three Medicare and Medicaid tools, and what `about_the_data` says about their files. |
 | `src/health-centers.js` | The health center files: their names, the shape each is checked for, and when each is read. |
 | `src/inputs.js` | Small helpers both groups of tools share for checking what was asked. |
+| `src/places.js` | The states and territories by name, so that Rhode Island is read as RI. |
 | `src/tables.js` | Fetches the six 340B files and keeps them for an hour. Holds a report's lines as text and reads them back only for the report asked for. Hands the other pieces to the tools. |
 | `src/disk.js` | Reads the table files from a folder instead, for a program on your own computer. |
 | `src/usage.js` | Describes a request by kind, for a host that wants to count what is asked. See below. |
@@ -297,7 +347,7 @@ function, which is how the program on your own computer works with a plain copy 
 | `src/serve.js` | Runs the web door on your own computer. |
 | `src/worker.js` | The web door shaped for an edge host that runs it by itself. Not deployed: clinx.org serves the same door from the site's own program ([clinx-org](https://github.com/WillBerchtold/clinx-org), `worker/assistants.ts`). |
 | `src/*.d.ts` | The shapes of the pieces above, for a host written in TypeScript. |
-| `test/` | The tests, and small real slices of the tables (`test/data/`) they run on. |
+| `test/` | The tests, and the real tables or small slices of them (`test/data/`) they run on. |
 
 ## Which versions of the protocol it speaks
 
@@ -317,7 +367,7 @@ handshake; a client that agrees an earlier one is told the name, title and versi
 What each version added is in [CHANGELOG.md](CHANGELOG.md).
 
 On 15 November 2026 Claude Code 2.1.306 was pointed at the server. It opened with
-`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty-one now). Those exact messages are now
+`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty-five now). Those exact messages are now
 one of the tests. A whole question asked through an assistant, start to finish, has not been
 tried yet; nor has any other client.
 
@@ -346,7 +396,7 @@ the work goes where it is used. The web door can hand a host a short description
 request (`counted`, in `src/http.js`). The server keeps nothing itself; the host decides where
 the descriptions go.
 
-A description has eight fields and never more:
+A description has nine fields and never more:
 
 | Field | Example | What it is |
 | --- | --- | --- |
@@ -358,12 +408,15 @@ A description has eight fields and never more:
 | `looked_up` | `ri-2025-hb5634` | The public row a "get" tool found: a bill, a law, a notice or a filed report. A health center's key is not kept. |
 | `client` | `claude-code` | The name the assistant program gives itself. |
 | `version` | `2026-07-28` | The protocol version it asked for. |
+| `door` | `clinic` | Which address it came to: `full` for /mcp, `clinic` for /mcp/clinic. |
 
 What is left out matters more than what is kept:
 
 - **Never the words.** Search words, dates and anything else typed freely are not kept. A
   filter is kept by name only (`text`), and its value only when it is one of the tool's own
   listed choices (`kind=contract-pharmacy`).
+- **Of the two sums, only that one was asked for.** For `rebate_cash` and `poverty_level` not even
+  the names of the boxes filled in are kept.
 - **Never the asker.** No internet address, no browser or device description, nothing that
   could tell one asker from another.
 - **A looked-up id comes from the answer**, not from what was typed: it is a public row the
@@ -378,8 +431,8 @@ The copy at clinx.org/mcp is counted this way and no other. The site's
 
 ## Tests
 
-    npm test          # 151 tests and 4 live checks that are skipped, no network
-    npm run test:live # four checks against the published files at clinx.org
+    npm test          # 171 tests and 5 live checks that are skipped, no network
+    npm run test:live # five checks against the published files at clinx.org
 
 Every pull request runs `npm test` and `npm run check:public-text` (`.github/workflows/checks.yml`).
 
@@ -402,7 +455,7 @@ server on a local port.
   approved for the rebate pilot is not in the tables.
 - Health center records are held for the states ClinX has read so far; `find_health_centers`
   says which. A health center's sites and the ZIP codes of its patients are on its ClinX page
-  and in its file, and no tool gives them yet. The Federal Register documents of the funding
+  and in its file; `health_center_picture` gives the first ZIP codes and no tool gives the rest. The Federal Register documents of the funding
   calendar are given as dated lines, not as a search of their own.
 - Hearings appear once a legislature posts an agenda that names a listed bill. In November 2026,
   with most legislatures out of session, there are none.

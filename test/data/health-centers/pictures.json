@@ -1,0 +1,857 @@
+{
+ "year": 2025,
+ "page": "/health-centers/picture/",
+ "source": "Reports to HRSA (Uniform Data System), Patients by ZIP Code Table, 2025, copied 16 November 2026.",
+ "centers": [
+  {
+   "key": "010060",
+   "grant_number": "H80CS00741",
+   "name": "Fair Haven Community Health Clinic",
+   "city": "New Haven",
+   "state": "CT",
+   "zip_codes": 6,
+   "first": [
+    [
+     "06513",
+     "New Haven",
+     12112
+    ],
+    [
+     "06511",
+     "New Haven",
+     5328
+    ],
+    [
+     "06512",
+     "East Haven",
+     3528
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in six ZIP codes: 06513, 06511, 06512, 06516, 06519 and 06514.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 6 of 6 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "010070",
+   "grant_number": "H80CS00312",
+   "name": "Cornell Scott Hill Health Corporation",
+   "city": "New Haven",
+   "state": "CT",
+   "zip_codes": 9,
+   "first": [
+    [
+     "06511",
+     "New Haven",
+     9931
+    ],
+    [
+     "06516",
+     "West Haven",
+     8837
+    ],
+    [
+     "06513",
+     "New Haven",
+     6287
+    ]
+   ],
+   "others": 12,
+   "say": [
+    "About three of every four patients live in nine ZIP codes: 06511, 06516, 06513, 06519 and 5 more.",
+    "12 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 8 of 9 had more patients than in 2022; 1 had fewer."
+   ]
+  },
+  {
+   "key": "010120",
+   "grant_number": "H80CS00001",
+   "name": "City of Springfield, Massachusetts",
+   "city": "Springfield",
+   "state": "MA",
+   "zip_codes": 9,
+   "first": [
+    [
+     "01105",
+     "Springfield",
+     392
+    ],
+    [
+     "01104",
+     "Springfield",
+     182
+    ],
+    [
+     "01101",
+     "",
+     169
+    ]
+   ],
+   "others": 14,
+   "say": [
+    "About three of every four patients live in nine ZIP codes: 01105, 01104, 01101, 01109 and 5 more.",
+    "14 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 1 of 9 had more patients than in 2022; 6 had fewer, 1 had the same number, 1 cannot be compared."
+   ]
+  },
+  {
+   "key": "010220",
+   "grant_number": "H80CS00155",
+   "name": "Generations Family Health Center",
+   "city": "Willimantic",
+   "state": "CT",
+   "zip_codes": 14,
+   "first": [
+    [
+     "06226",
+     "Willimantic",
+     4202
+    ],
+    [
+     "06360",
+     "Norwich",
+     2275
+    ],
+    [
+     "06260",
+     "Putnam",
+     1165
+    ]
+   ],
+   "others": 12,
+   "say": [
+    "About three of every four patients live in 14 ZIP codes: 06226, 06360, 06260, 06239 and 10 more.",
+    "12 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 3 of 14 had more patients than in 2022; 11 had fewer."
+   ]
+  },
+  {
+   "key": "010450",
+   "grant_number": "H80CS06657",
+   "name": "Islands Community Medical Services",
+   "city": "Vinalhaven",
+   "state": "ME",
+   "zip_codes": 1,
+   "first": [
+    [
+     "04863",
+     "Vinalhaven",
+     1132
+    ]
+   ],
+   "others": 0,
+   "say": [
+    "More than nine of every ten patients live in one ZIP code: 04863.",
+    "No other health center reported patients from that ZIP code in 2025.",
+    "That ZIP code had fewer patients than in 2022."
+   ]
+  },
+  {
+   "key": "010480",
+   "grant_number": "H80CS00308",
+   "name": "Northwest Community Health Care",
+   "city": "Pascoag",
+   "state": "RI",
+   "zip_codes": 18,
+   "first": [
+    [
+     "02859",
+     "Burrillville",
+     2267
+    ],
+    [
+     "02814",
+     "Glocester",
+     1718
+    ],
+    [
+     "02830",
+     "Burrillville",
+     1559
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in 18 ZIP codes: 02859, 02814, 02830, 02852 and 14 more.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 16 of 18 had more patients than in 2022; 2 had fewer."
+   ]
+  },
+  {
+   "key": "010580",
+   "grant_number": "H80CS00057",
+   "name": "The Providence Community Health Centers",
+   "city": "Providence",
+   "state": "RI",
+   "zip_codes": 6,
+   "first": [
+    [
+     "02909",
+     "Providence",
+     16390
+    ],
+    [
+     "02907",
+     "Providence",
+     10478
+    ],
+    [
+     "02908",
+     "Providence",
+     9208
+    ]
+   ],
+   "others": 13,
+   "say": [
+    "About three of every four patients live in six ZIP codes: 02909, 02907, 02908, 02905, 02904 and 02920.",
+    "13 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 4 of 6 had more patients than in 2022; 2 had fewer."
+   ]
+  },
+  {
+   "key": "010810",
+   "grant_number": "H80CS00613",
+   "name": "Southwest Community Health Center",
+   "city": "Bridgeport",
+   "state": "CT",
+   "zip_codes": 5,
+   "first": [
+    [
+     "06606",
+     "Bridgeport",
+     7015
+    ],
+    [
+     "06605",
+     "Bridgeport",
+     6206
+    ],
+    [
+     "06604",
+     "Bridgeport",
+     5675
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in five ZIP codes: 06606, 06605, 06604, 06610 and 06608.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 5 of 5 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "0112210",
+   "grant_number": "H80CS06666",
+   "name": "Comprehensive Community Action",
+   "city": "Cranston",
+   "state": "RI",
+   "zip_codes": 10,
+   "first": [
+    [
+     "02909",
+     "Providence",
+     3064
+    ],
+    [
+     "02920",
+     "Cranston",
+     3016
+    ],
+    [
+     "02910",
+     "Cranston",
+     1926
+    ]
+   ],
+   "others": 13,
+   "say": [
+    "About three of every four patients live in ten ZIP codes: 02909, 02920, 02910, 02889 and 6 more.",
+    "13 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 10 of 10 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "011260",
+   "grant_number": "H80CS00612",
+   "name": "Community Health Services",
+   "city": "Hartford",
+   "state": "CT",
+   "zip_codes": 7,
+   "first": [
+    [
+     "06112",
+     "Hartford",
+     3880
+    ],
+    [
+     "06120",
+     "Hartford",
+     2585
+    ],
+    [
+     "06106",
+     "Hartford",
+     2047
+    ]
+   ],
+   "others": 8,
+   "say": [
+    "About three of every four patients live in seven ZIP codes: 06112, 06120, 06106, 06114 and 3 more.",
+    "8 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 2 of 7 had more patients than in 2022; 5 had fewer."
+   ]
+  },
+  {
+   "key": "011270",
+   "grant_number": "H80CS00377",
+   "name": "Optimus Health Care",
+   "city": "Bridgeport",
+   "state": "CT",
+   "zip_codes": 8,
+   "first": [
+    [
+     "06902",
+     "Stamford",
+     7524
+    ],
+    [
+     "06606",
+     "Bridgeport",
+     4948
+    ],
+    [
+     "06604",
+     "Bridgeport",
+     4045
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in eight ZIP codes: 06902, 06606, 06604, 06608 and 4 more.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 0 of 8 had more patients than in 2022; 8 had fewer."
+   ]
+  },
+  {
+   "key": "011820",
+   "grant_number": "H80CS00454",
+   "name": "Thundermist Health Center",
+   "city": "Woonsocket",
+   "state": "RI",
+   "zip_codes": 18,
+   "first": [
+    [
+     "02895",
+     "Woonsocket",
+     16605
+    ],
+    [
+     "02893",
+     "West Warwick",
+     6825
+    ],
+    [
+     "02879",
+     "South Kingstown",
+     4534
+    ]
+   ],
+   "others": 15,
+   "say": [
+    "About three of every four patients live in 18 ZIP codes: 02895, 02893, 02879, 02816 and 14 more.",
+    "15 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 17 of 18 had more patients than in 2022; 1 had fewer."
+   ]
+  },
+  {
+   "key": "011830",
+   "grant_number": "H80CS00153",
+   "name": "Charter Oak Health Center",
+   "city": "Hartford",
+   "state": "CT",
+   "zip_codes": 7,
+   "first": [
+    [
+     "06106",
+     "Hartford",
+     6140
+    ],
+    [
+     "06114",
+     "Hartford",
+     3841
+    ],
+    [
+     "06105",
+     "Hartford",
+     1448
+    ]
+   ],
+   "others": 8,
+   "say": [
+    "About three of every four patients live in seven ZIP codes: 06106, 06114, 06105, 06112 and 3 more.",
+    "8 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 5 of 7 had more patients than in 2022; 2 had fewer."
+   ]
+  },
+  {
+   "key": "011990",
+   "grant_number": "H80CS00154",
+   "name": "Blackstone Valley Community Health Care",
+   "city": "Pawtucket",
+   "state": "RI",
+   "zip_codes": 4,
+   "first": [
+    [
+     "02860",
+     "Pawtucket",
+     8521
+    ],
+    [
+     "02863",
+     "Central Falls",
+     7472
+    ],
+    [
+     "02861",
+     "Pawtucket",
+     2335
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in four ZIP codes: 02860, 02863, 02861 and 02864.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 4 of 4 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "012080",
+   "grant_number": "H80CS00326",
+   "name": "Community Health Center",
+   "city": "Middletown",
+   "state": "CT",
+   "zip_codes": 27,
+   "first": [
+    [
+     "06051",
+     "New Britain",
+     8399
+    ],
+    [
+     "06450",
+     "Meriden",
+     8259
+    ],
+    [
+     "06320",
+     "New London",
+     7448
+    ]
+   ],
+   "others": 25,
+   "say": [
+    "About three of every four patients live in 27 ZIP codes: 06051, 06450, 06320, 06457 and 23 more.",
+    "25 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 21 of 27 had more patients than in 2022; 6 had fewer."
+   ]
+  },
+  {
+   "key": "012230",
+   "grant_number": "H80CS00059",
+   "name": "Wood River Health Services",
+   "city": "Hope Valley",
+   "state": "RI",
+   "zip_codes": 9,
+   "first": [
+    [
+     "02891",
+     "Westerly",
+     3692
+    ],
+    [
+     "02832",
+     "Hopkinton",
+     1407
+    ],
+    [
+     "02804",
+     "Hopkinton",
+     757
+    ]
+   ],
+   "others": 9,
+   "say": [
+    "About three of every four patients live in nine ZIP codes: 02891, 02832, 02804, 02813 and 5 more.",
+    "9 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 9 of 9 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "012410",
+   "grant_number": "H80CS00350",
+   "name": "Staywell Health Care",
+   "city": "Waterbury",
+   "state": "CT",
+   "zip_codes": 5,
+   "first": [
+    [
+     "06704",
+     "Waterbury",
+     5530
+    ],
+    [
+     "06705",
+     "Waterbury",
+     3516
+    ],
+    [
+     "06708",
+     "Waterbury",
+     3491
+    ]
+   ],
+   "others": 16,
+   "say": [
+    "About three of every four patients live in five ZIP codes: 06704, 06705, 06708, 06706 and 06710.",
+    "16 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 4 of 5 had more patients than in 2022; 1 had fewer."
+   ]
+  },
+  {
+   "key": "013370",
+   "grant_number": "H80CS00262",
+   "name": "First Choice Health Centers",
+   "city": "East Hartford",
+   "state": "CT",
+   "zip_codes": 7,
+   "first": [
+    [
+     "06108",
+     "East Hartford",
+     4573
+    ],
+    [
+     "06118",
+     "East Hartford",
+     2635
+    ],
+    [
+     "06040",
+     "Manchester",
+     2478
+    ]
+   ],
+   "others": 8,
+   "say": [
+    "About three of every four patients live in seven ZIP codes: 06108, 06118, 06040, 06042 and 3 more.",
+    "8 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 1 of 7 had more patients than in 2022; 6 had fewer."
+   ]
+  },
+  {
+   "key": "015160",
+   "grant_number": "H80CS02329",
+   "name": "East Bay Community Action Program",
+   "city": "Newport",
+   "state": "RI",
+   "zip_codes": 7,
+   "first": [
+    [
+     "02840",
+     "Newport",
+     2787
+    ],
+    [
+     "02915",
+     "East Providence",
+     1256
+    ],
+    [
+     "02914",
+     "East Providence",
+     1173
+    ]
+   ],
+   "others": 9,
+   "say": [
+    "About three of every four patients live in seven ZIP codes: 02840, 02915, 02914, 02842 and 3 more.",
+    "9 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 2 of 7 had more patients than in 2022; 5 had fewer."
+   ]
+  },
+  {
+   "key": "01E00009",
+   "grant_number": "H80CS12843",
+   "name": "Community Health & Wellness Center of Greater Torrington",
+   "city": "Torrington",
+   "state": "CT",
+   "zip_codes": 4,
+   "first": [
+    [
+     "06790",
+     "Torrington",
+     3565
+    ],
+    [
+     "06098",
+     "Winchester",
+     985
+    ],
+    [
+     "06018",
+     "North Canaan",
+     545
+    ]
+   ],
+   "others": 13,
+   "say": [
+    "About three of every four patients live in four ZIP codes: 06790, 06098, 06018 and 06039.",
+    "13 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 3 of 4 had more patients than in 2022; 1 had fewer."
+   ]
+  },
+  {
+   "key": "01E00010",
+   "grant_number": "H80CS16640",
+   "name": "Connecticut Institute for Communities",
+   "city": "Danbury",
+   "state": "CT",
+   "zip_codes": 2,
+   "first": [
+    [
+     "06810",
+     "Danbury",
+     10070
+    ],
+    [
+     "06811",
+     "Danbury",
+     2443
+    ]
+   ],
+   "others": 10,
+   "say": [
+    "About three of every four patients live in two ZIP codes: 06810 and 06811.",
+    "10 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 2 of 2 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "01E00011",
+   "grant_number": "H80CS12844",
+   "name": "Norwalk Community Health Center",
+   "city": "Norwalk",
+   "state": "CT",
+   "zip_codes": 3,
+   "first": [
+    [
+     "06854",
+     "Norwalk",
+     5626
+    ],
+    [
+     "06851",
+     "Norwalk",
+     2134
+    ],
+    [
+     "06850",
+     "Norwalk",
+     1931
+    ]
+   ],
+   "others": 8,
+   "say": [
+    "More than four of every five patients live in three ZIP codes: 06854, 06851 and 06850.",
+    "8 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 1 of 3 had more patients than in 2022; 2 had fewer."
+   ]
+  },
+  {
+   "key": "01E00040",
+   "grant_number": "H80CS12879",
+   "name": "Tri-County Community Action Agency",
+   "city": "Johnston",
+   "state": "RI",
+   "zip_codes": 9,
+   "first": [
+    [
+     "02909",
+     "Providence",
+     2172
+    ],
+    [
+     "02919",
+     "Johnston",
+     1990
+    ],
+    [
+     "02908",
+     "Providence",
+     1108
+    ]
+   ],
+   "others": 13,
+   "say": [
+    "About three of every four patients live in nine ZIP codes: 02909, 02919, 02908, 02911 and 5 more.",
+    "13 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 9 of 9 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "01E00228",
+   "grant_number": "H80CS28999",
+   "name": "Family Centers",
+   "city": "Greenwich",
+   "state": "CT",
+   "zip_codes": 3,
+   "first": [
+    [
+     "06902",
+     "Stamford",
+     1863
+    ],
+    [
+     "06830",
+     "Greenwich",
+     1776
+    ],
+    [
+     "06831",
+     "Greenwich",
+     382
+    ]
+   ],
+   "others": 9,
+   "say": [
+    "About three of every four patients live in three ZIP codes: 06902, 06830 and 06831.",
+    "9 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 3 of 3 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "01E01210",
+   "grant_number": "H80CS29001",
+   "name": "The Wheeler Clinic",
+   "city": "Plainville",
+   "state": "CT",
+   "zip_codes": 19,
+   "first": [
+    [
+     "06010",
+     "Bristol",
+     3315
+    ],
+    [
+     "06051",
+     "New Britain",
+     1727
+    ],
+    [
+     "06106",
+     "Hartford",
+     1251
+    ]
+   ],
+   "others": 18,
+   "say": [
+    "About three of every four patients live in 19 ZIP codes: 06010, 06051, 06106, 06105 and 15 more.",
+    "18 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 19 of 19 had more patients than in 2022."
+   ]
+  },
+  {
+   "key": "01E01212",
+   "grant_number": "H80CS29000",
+   "name": "United Community and Family Services",
+   "city": "Norwich",
+   "state": "CT",
+   "zip_codes": 9,
+   "first": [
+    [
+     "06360",
+     "Norwich",
+     6955
+    ],
+    [
+     "06351",
+     "Griswold",
+     2383
+    ],
+    [
+     "06380",
+     "Norwich",
+     780
+    ]
+   ],
+   "others": 11,
+   "say": [
+    "About three of every four patients live in nine ZIP codes: 06360, 06351, 06380, 06320 and 5 more.",
+    "11 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 8 of 9 had more patients than in 2022; 1 had fewer."
+   ]
+  },
+  {
+   "key": "09E01183",
+   "grant_number": "H80CS28987",
+   "name": "Complete Care Community Health Center",
+   "city": "Los Angeles",
+   "state": "CA",
+   "zip_codes": 70,
+   "first": [
+    [
+     "90201",
+     "Bell Gardens",
+     1431
+    ],
+    [
+     "90280",
+     "South Gate",
+     1184
+    ],
+    [
+     "90255",
+     "Huntington Park",
+     1120
+    ]
+   ],
+   "others": 83,
+   "say": [
+    "About three of every four patients live in 70 ZIP codes: 90201, 90280, 90255, 90063 and 66 more.",
+    "83 other health centers reported patients from at least one of them in 2025.",
+    "Of those ZIP codes, 38 of 70 had more patients than in 2022; 18 had fewer, 3 had the same number, 11 cannot be compared."
+   ]
+  }
+ ],
+ "without": [
+  {
+   "key": "02E01399",
+   "grant_number": "H80CS40174",
+   "name": "Ironbound Community Health Center",
+   "city": "Newark",
+   "state": "NJ",
+   "last_year": 2021,
+   "page": "/health-centers/records/02e01399/",
+   "why": "No report for the latest year"
+  },
+  {
+   "key": "090730",
+   "grant_number": "H80CS02467",
+   "name": "Republic of Palau Bureau of Health Services",
+   "city": "Palau",
+   "state": "PW",
+   "last_year": 2025,
+   "page": "/health-centers/records/090730/",
+   "why": "The Census Bureau draws no ZIP area for any ZIP code that makes up its core"
+  }
+ ],
+ "zip_codes": {
+  "02909": "6 8 22 11 13 5 18",
+  "06510": "1 0 24",
+  "06106": "12 14 9 24 17 1 0 16 3",
+  "02860": "13 6 11 22 8 18 5 15"
+ }
+}
