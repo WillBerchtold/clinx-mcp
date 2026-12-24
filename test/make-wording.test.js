@@ -72,6 +72,14 @@ test('the summary a legislature prints with a bill goes, and the bill\'s own wor
   assert.equal(onlyInSummary(analysis, 'OH'), false);
 });
 
+test('the numbers Wisconsin prints before its lines go with the mark that counts them', () => {
+  assert.equal(clean('2025 ASSEMBLY BILL 62 AB62,1,3 1 An Act to repeal 49.45 (18) (ag); to 2 amend 49.45 (3) 7., 15.735; making an 3 appropriation, and 8 more.', 'WI'), '2025 ASSEMBLY BILL 62 An Act to repeal 49.45 (18) (ag); to amend 49.45 (3) 7., 15.735; making an appropriation, and 8 more.');
+  assert.equal(clean('An Act as follows: AB173,1 1 Section 1 . 40.51 (8) is amended to read: AB173,2,3 2 40.51 (8) A plan under sub. (6) 3 shall comply.', 'WI'), 'An Act as follows: Section 1 . 40.51 (8) is amended to read: 40.51 (8) A plan under sub. (6) shall comply.');
+  // A line number that is missing: nothing is guessed at.
+  assert.equal(clean('An Act SB50,1,3 1 to repeal 2 a rule within 30 days', 'WI'), 'An Act SB50,1,3 1 to repeal 2 a rule within 30 days');
+  assert.equal(clean('An Act SB50,1,2 1 to repeal 2 a rule', 'OH'), 'An Act SB50,1,2 1 to repeal 2 a rule');
+});
+
 test('the page of a code is told from the page of an act', () => {
   for (const url of ['https://www.azleg.gov/ars/20/03343.htm', 'https://sdlegislature.gov/api/Statutes/58-29E-15.html', 'https://delcode.delaware.gov/title18/c033a/']) assert.ok(isCodePage(url), url);
   for (const url of ['https://billstatus.ls.state.ms.us/documents/2024/html/HB/0700-0799/HB0728SG.htm', 'https://legis.la.gov/Legis/ViewDocument.aspx?d=1333333', undefined]) assert.ok(!isCodePage(url), url);

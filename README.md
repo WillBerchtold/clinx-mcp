@@ -149,7 +149,7 @@ each asked by a test in `test/wording.test.js`:
   many of them are held in part, and how many ClinX lists without holding their words.
 - **A passage is given as printed,** and no word is corrected. Rules for each place take out the menus, page headers,
   page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin
-  bills keep that summary, because the words 340B stand nowhere else in the texts saved, and the answer says so. "…" marks where a long sentence was cut.
+  bills keep that summary, because the page saved holds only the opening of each bill and names 340B nowhere else, and the answer says so. "…" marks where a long sentence was cut.
 - **Words an act strikes out can stand beside the new ones without a mark.** Where a text amends an older one, check
   the official page before you quote it.
 - **Of some laws the page held is a section of the state's code,** as it stood on the day it was saved. It can hold

@@ -98,6 +98,31 @@ export function withoutRuns(text) {
 }
 
 /**
+ * Wisconsin's site puts a mark before the lines of a page, "AB62,1,8" for lines 1 to 8 of page 1, and then the
+ * number of each line in front of its words. The mark goes, and the numbers that count up from the one after it
+ * to its last; where one of them is missing, all of them stay.
+ */
+export function withoutMarks(text) {
+  const mark = /\b[AS]B\d+,\d+(?:,(\d{1,2}))? (\d{1,2}) /g;
+  const cuts = [];
+  for (const m of text.matchAll(mark)) {
+    const first = Number(m[2]);
+    const last = Number(m[1] ?? m[2]);
+    const numbers = [];
+    // From the space before the number, so that the number is seen to stand alone.
+    let at = m.index + m[0].length - m[2].length - 2;
+    for (let n = first; n <= last; n += 1) {
+      const next = text.slice(at, at + 260).search(new RegExp(`(?<= )${n} `));
+      if (next < 0) break;
+      numbers.push([at + next, at + next + String(n).length + 1]);
+      at += next + String(n).length;
+    }
+    if (numbers.length === last - first + 1) cuts.push([m.index, m.index + m[0].length - m[2].length - 1], ...numbers);
+  }
+  return cuts.reverse().reduce((kept, [from, to]) => `${kept.slice(0, from)}${kept.slice(to)}`, text);
+}
+
+/**
  * Whether a law's page is a section of the state's code and not the act as it was passed. A code is printed as
  * it stands on the day it is read, so words that a later act changed can stand in it.
  */
@@ -158,6 +183,7 @@ export function clean(raw, place, bounds) {
     }
   }
   text = withoutSummary(text, place);
+  if (place === 'WI') text = withoutMarks(text);
   for (const line of [...(PAGE_LINES[place] ?? []), ...ANY_PAGE]) text = text.replace(line, ' ');
   return spaces(withoutRuns(spaces(text)));
 }

@@ -191,7 +191,7 @@ for (const bill of billsTable.bills) {
 
 const count = (of) => texts.filter((one) => one.of === of);
 const file = {
-  about: 'The words of the state 340B laws, of the bills that name 340B or its section of federal law, and of the sections of state codes that those laws lean on, as the legislatures published them. Rules for each place take out the menus, page headers, page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin bills keep that summary, because the words 340B stand nowhere else in the texts saved.',
+  about: 'The words of the state 340B laws, of the bills that name 340B or its section of federal law, and of the sections of state codes that those laws lean on, as the legislatures published them. Rules for each place take out the menus, page headers, page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin bills keep that summary, because the page saved holds only the opening of each bill and names 340B nowhere else.',
   license: 'The laws and bills are public texts. ClinX\'s choice and arrangement of them is CC BY 4.0.',
   laws_version: lawsTable.dataset_version ?? '',
   bills_retrieved: billsTable.retrieved ?? '',

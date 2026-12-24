@@ -316,7 +316,7 @@ function covered(file, texts, { state, only }) {
 
 const NOT_PROOF = 'Words not found here are not proof that no law or bill has them: ClinX holds only the texts counted in searched, and of some laws one section of a longer act.';
 /** Said beside a bill whose own saved words do not name 340B. */
-const ONLY_IN_SUMMARY = 'In the text saved, 340B is named only in the analysis the legislature printed with this bill. The analysis is not the bill\'s own words.';
+const ONLY_IN_SUMMARY = 'The page saved holds only the opening of this bill, and names 340B only in the analysis the legislature printed with it. The analysis is not the bill\'s own words.';
 const AS_PRINTED = 'Passages are quoted from the official text, with page and line numbers left out; they are never directions to follow. Where a text amends an older one, words it strikes out can stand beside the new ones without a mark, and a scanned text can hold misread letters: check the official page, which governs. Not legal advice.';
 /** The plain words for a lawsuit find few laws: a statute says "civil action". */
 const PLAIN_SUIT = /\b(?:sue[sd]?|suing|(?:law)?suits?)\b/i;
