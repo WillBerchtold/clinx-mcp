@@ -98,6 +98,19 @@ test('which texts hold "including investigative demands": three laws, each as pr
   assert.match(found.note, /Not legal advice\.$/);
 });
 
+test('a word without quotation marks is found in the singular and the plural', async () => {
+  const count = async (text) => (await ask('find_wording', { text, limit: 50 })).matched;
+  for (const [one, many] of [['civil penalty', 'civil penalties'], ['contract pharmacy', 'contract pharmacies'], ['breach', 'breaches'], ['claim', 'claims']]) {
+    assert.equal(await count(one), await count(many), one);
+    assert.ok(await count(one) >= await count(`"${one}"`), one);
+  }
+  assert.ok(await count('civil penalty') > await count('"civil penalty"'));
+});
+
+test('a bill whose words are held as the law it became is not called missing', async () => {
+  assert.doesNotMatch((await ask('find_wording', { topic: 'lawsuits', state: 'SD' })).searched, /does not hold/);
+});
+
 test('which bills would let a covered entity go to court, and how far each got', async () => {
   const found = await ask('find_wording', { topic: 'lawsuits', in: 'bills', limit: 50 });
   const clinicSide = ['hi-2025-hb712', 'nc-2025-sb479', 'vt-20252026-h266', 'wa-20252026-sb5981', 'nc-2025-hb163', 'il-104th-hb3350', 'pa-20252026-hb2797', 'pa-20252026-sb1486', 'wa-20252026-hb2145', 'wi-2025-ab173'];
@@ -113,6 +126,11 @@ test('which bills would let a covered entity go to court, and how far each got',
   assert.match(by['pa-20252026-sb1486'].passage, /may immediately seek injunctive relief in Commonwealth Court/);
   // A bill with the very same words is named in the row of the other, and counted.
   assert.deepEqual(by['il-104th-hb3350'].same_text.map((twin) => [twin.bill_id, twin.stage]), [['il-104th-sb2385', 'Introduced']]);
+  // Each of the two has its own link, in the row of the other and when it is asked for by its own number.
+  const own = (await ask('find_wording', { id: 'il-104th-sb2385', topic: 'lawsuits' })).results[0];
+  assert.equal(own.bill_id, 'il-104th-sb2385');
+  assert.equal(own.official_text, by['il-104th-hb3350'].same_text[0].official_text);
+  assert.notEqual(own.official_text, by['il-104th-hb3350'].official_text);
   assert.equal(found.matched, found.results.length + 1);
   for (const row of found.results) {
     assert.ok(row.stage && row.stage_date && row.official_text && row.passage, row.bill_id);
@@ -227,7 +245,7 @@ test('words that are not found are never "no such law", and what is not held is 
   assert.equal(none.matched, 0);
   assert.deepEqual(none.results, []);
   assert.match(none.nothing_found, /^None of the texts searched has these words\. Words not found here are not proof/);
-  assert.match(none.searched, /ClinX lists 4 more whose words it does not hold/);
+  assert.match(none.searched, /ClinX lists 3 more whose words it does not hold/);
   assert.match(await refused('find_wording', { id: 'ca-20252026-ab1460', text: 'pharmacy' }), /are not held: no text was saved/);
   assert.match(await refused('find_wording', { id: 'zz-1', text: 'pharmacy' }), /no text with the id/);
 });

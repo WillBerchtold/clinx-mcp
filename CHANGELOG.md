@@ -7,8 +7,8 @@ What each version changed for the people who use it. The day is the day the vers
 One new tool, twenty-six in all, and a wider `find_laws`. Everything that could be asked before is asked the same way.
 
 - `find_wording` searches the words of the state laws, of the sections of state codes they lean on, and of the
-  bills. It gives each passage as printed, with its date, how far the bill got, where the courts stand on a law, and the
-  official link. `topic` `lawsuits` finds every passage about going to court. With `id` and `compare_with`
+  bills. It gives each passage as printed, with the text's date where one is known, how far the bill got, where the courts stand on a law, and the
+  official link. A bill with the very same words as another keeps its own number and link. `topic` `lawsuits` finds every passage about going to court. With `id` and `compare_with`
   it gives what two texts share, word for word. Every answer says how much was searched, and that words an act strikes
   out can stand beside the new ones without a mark.
 - `find_laws` takes `clinic_may_sue` (yes, no, not settled, not said) and gives the sentence as printed, and

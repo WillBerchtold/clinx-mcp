@@ -153,6 +153,7 @@ function federalText(bill) {
   return xml.split('</metadata>').at(-1).replace(/<[^>]+>/g, ' ').replace(/&(amp|lt|gt|quot|apos);/g, (_, one) => ENTITIES[one]);
 }
 
+const NAMED_340B = /\b340\s?\(?B\)?\b/i;
 const byWords = new Map();
 for (const bill of billsTable.bills) {
   const path = join(given.texts, `${bill.bill_id}.txt`);
@@ -167,18 +168,20 @@ for (const bill of billsTable.bills) {
   const year = Number((bill.stage === 'Became law' ? bill.stage_date : '').slice(0, 4));
   const law = year ? lawNumbers.get(`${bill.jurisdiction}|${numberKey(bill.bill)}|${year}`) : undefined;
   const whole = bill.role === 'main' || countWords(text) <= WHOLE.bill;
-  const made = entry({
-    id: bill.bill_id, of: 'bill', state: bill.jurisdiction, name: bill.bill, ...(law ? { law_id: law } : {}),
-    version, version_name: String(bill.text_version ?? '').replace(/Opens in a new window/i, '').trim(), version_day: day, version_day_is: dayIs, url: bill.text_url,
-  }, text, { whole });
+  const facts = {
+    ...(law ? { law_id: law } : {}), version, version_name: String(bill.text_version ?? '').replace(/Opens in a new window/i, '').trim(), version_day: day, version_day_is: dayIs, url: bill.text_url,
+  };
+  // A text that names the program only by its section of federal law keeps the parts that do.
+  const bySection = NAMED_340B.test(text) ? [] : [...text.matchAll(/\b256b\b/g)].map((m) => m.index);
+  const made = entry({ id: bill.bill_id, of: 'bill', state: bill.jurisdiction, name: bill.bill, ...facts }, text, { whole, also: bySection });
   if (made.parts.length === 0) {
     notHeld.push({ id: bill.bill_id, of: 'bill', state: bill.jurisdiction, why: 'this version of its text does not name 340B' });
     continue;
   }
-  // The same words under two numbers of one place are held once, with both numbers.
-  const key = `${bill.jurisdiction}|${flat(made.parts.join(' '))}`;
+  // The same words under two numbers of one place, from the first to the last, are held once. Each number keeps its own version, day and link.
+  const key = `${bill.jurisdiction}|${flat(text)}`;
   const twin = byWords.get(key);
-  if (twin) (twin.same_text_as ??= []).push(bill.bill_id);
+  if (twin) (twin.same_text_as ??= []).push({ id: bill.bill_id, name: bill.bill, ...facts });
   else {
     byWords.set(key, made);
     texts.push(made);
@@ -187,7 +190,7 @@ for (const bill of billsTable.bills) {
 
 const count = (of) => texts.filter((one) => one.of === of);
 const file = {
-  about: 'The words of the state 340B laws, of the bills that name 340B, and of the sections of state codes that those laws lean on, as the legislatures published them. Menus, page headers, page numbers and line numbers are left out.',
+  about: 'The words of the state 340B laws, of the bills that name 340B, and of the sections of state codes that those laws lean on, as the legislatures published them. Menus, page headers, page numbers, line numbers and the summaries some legislatures print with a bill are left out.',
   license: 'The laws and bills are public texts. ClinX\'s choice and arrangement of them is CC BY 4.0.',
   laws_version: lawsTable.dataset_version ?? '',
   bills_retrieved: billsTable.retrieved ?? '',

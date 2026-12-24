@@ -30,15 +30,20 @@ export const WORDING_UNREAD = {
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
+/** Every id a text goes by: two bills of one place can have the very same words, from the first to the last. */
+const idsOf = (one) => [one.id, ...(one.same_text_as ?? []).map((twin) => twin.id)];
+/** The text under one of its ids: each number has its own version, day and link. */
+const under = (one, id) => ({ ...one, ...(one.same_text_as ?? []).find((twin) => twin.id === id) });
+
 /** The texts, each with the parts of it that are held. One id may have more than one text: another version of it. */
 export function shapeTexts(file) {
   if (!isObject(file) || !Array.isArray(file.texts) || !Array.isArray(file.not_held)
-    || file.texts.some((t) => !isObject(t) || typeof t.id !== 'string' || !['law', 'section', 'bill'].includes(t.of) || typeof t.version !== 'string' || !Array.isArray(t.parts) || t.parts.some((p) => typeof p !== 'string'))) {
+    || file.texts.some((t) => !isObject(t) || typeof t.id !== 'string' || !['law', 'section', 'bill'].includes(t.of) || typeof t.version !== 'string' || !Array.isArray(t.parts) || t.parts.some((p) => typeof p !== 'string') || (t.same_text_as ?? []).some((twin) => !isObject(twin) || typeof twin.id !== 'string'))) {
     throw new Error('the file of the words of the laws and bills is not in the shape expected');
   }
   const byId = new Map();
   for (const one of file.texts) {
-    for (const id of [one.id, ...(one.same_text_as ?? [])]) {
+    for (const id of idsOf(one)) {
       const key = id.toLowerCase();
       if (byId.has(key)) byId.get(key).push(one);
       else byId.set(key, [one]);
@@ -67,8 +72,14 @@ export function wordingPieces({ read, keeper }) {
 const GAP = '[^a-z0-9]+';
 const pattern = (body) => new RegExp(`(?<![a-z0-9])(?:${body})(?![a-z0-9])`, 'gi');
 const tokensOf = (words) => String(words).toLowerCase().match(/[a-z0-9]+/g) ?? [];
-/** A word typed without quotation marks is found in the singular and the plural. */
-const loosely = (word) => (/^[a-z]{4,}$/.test(word) ? `${word.replace(/(?<=[a-z]{3})s$/, '')}s?` : word);
+/** A word typed without quotation marks is found in the singular and the plural: pharmacy and pharmacies, breach and breaches, claim and claims. */
+function loosely(word) {
+  if (!/^[a-z]{4,}$/.test(word)) return word;
+  const y = word.match(/^([a-z]+[^aeiou])(?:y|ies)$/);
+  if (y) return `${y[1]}(?:y|ies)`;
+  const es = word.match(/^([a-z]*(?:ch|sh|ss|x))(?:es)?$/);
+  return es ? `${es[1]}(?:es)?` : `${word.replace(/(?<=[a-z]{3})s$/, '')}s?`;
+}
 const SMALL = new Set('a an and are as at be by for from in into is it its no not of on or that the their there this to was which who with'.split(' '));
 const NEAR = 60; // words
 const NEAR_LETTERS = NEAR * 7;
@@ -248,7 +259,8 @@ export function sharedRuns(one, other, least = SHARED_FROM) {
 const place = (code) => (code === 'US' ? 'congress' : code.toLowerCase());
 
 /** What the tables say of a text: its name, how far it got, its days and its links. */
-function factsOf(t, broken, one, id = one.id) {
+function factsOf(t, broken, text, id = text.id) {
+  const one = under(text, id);
   const version = said({ text_version: one.version, text_version_name: String(one.version_name ?? '').toLowerCase() === one.version ? undefined : one.version_name, text_date: one.version_day, text_date_is: one.version_day ? one.version_day_is : undefined });
   // What a law lets someone do in court never goes out without where the courts stand on it.
   const courts = (lawId) => {
@@ -289,10 +301,10 @@ const SECTION_BY_SECTION = 'us-119-hr2290';
 /** One sentence on what the search covers, counted from the file. */
 function covered(file, texts, { state, only }) {
   const of = (kind) => texts.filter((one) => one.of === kind);
-  const ids = (list) => new Set(list.flatMap((one) => [one.id, ...(one.same_text_as ?? [])])).size;
+  const ids = (list) => new Set(list.flatMap(idsOf)).size;
   const inParts = texts.filter((one) => !one.whole).length;
   const [laws, sections, bills] = ['law', 'section', 'bill'].map(of);
-  const missing = file.not_held.filter((one) => (!state || one.state === state) && (!only || (only === 'laws') === (one.of === 'law'))).map((one) => one.id);
+  const missing = file.not_held.filter((one) => (!state || one.state === state) && (!only || (only === 'laws') === (one.of === 'law')) && !file.byId.has(one.id.toLowerCase())).map((one) => one.id);
   const many = (list) => (list.length > new Set(list.map((one) => one.id)).size ? 'every version ClinX holds' : 'one version of each');
   const parts = [
     ...(only === 'bills' ? [] : [`${countOf(ids(laws), 'state law', 'state laws')}${sections.length ? ` and ${countOf(sections.length, 'section', 'sections')} of state codes they lean on` : ''}`]),
@@ -333,7 +345,7 @@ function wholeAct(file, named) {
 export const findWording = {
   name: 'find_wording',
   title: 'Search the words of 340B laws and bills',
-  description: 'Find which laws and bills on 340B, the federal program that lowers drug prices for clinics and hospitals, hold certain words, each with the passage as printed, its date, how far it got and the official link. topic lawsuits finds every passage about going to court. With id and compare_with it gives what two texts share, word for word.',
+  description: 'Find which laws and bills on 340B, the federal program that lowers drug prices for clinics and hospitals, hold certain words, each with the passage as printed, the text\'s date where one is known, how far it got and the official link. topic lawsuits finds every passage about going to court. With id and compare_with it gives what two texts share, word for word.',
   inputSchema: {
     type: 'object',
     additionalProperties: false,
@@ -365,7 +377,7 @@ export const findWording = {
 
     const file = await need(t.wording?.texts, WORDING_UNREAD.texts);
     const broken = await maybe(t.pages?.broken);
-    const held = { ...t, lawOfBill: new Map(file.texts.filter((one) => one.law_id).map((one) => [one.id, one.law_id])) };
+    const held = { ...t, lawOfBill: new Map(file.texts.flatMap((one) => [one, ...(one.same_text_as ?? [])]).filter((one) => one.law_id).map((one) => [one.id, one.law_id])) };
     if (other) return compared(held, broken, file, wholeAct(file, textNamed(file, id, 'id')), wholeAct(file, textNamed(file, other, 'compare_with')), query, limit);
 
     const wanted = id
@@ -384,8 +396,8 @@ export const findWording = {
     const row = ({ one, places, versions }) => {
       const distinct = apart(places);
       return {
-        ...factsOf(held, broken, one, id && one.same_text_as?.includes(id) ? id : one.id),
-        ...(one.same_text_as && !id ? { same_text: one.same_text_as.map((twin) => { const bill = t.bills.find((b) => b.bill_id === twin); return said({ bill_id: twin, stage: bill?.stage, stage_date: bill?.stage_date, official_page: bill?.bill_url }); }) } : {}),
+        ...factsOf(held, broken, one, id && idsOf(one).includes(id) ? id : one.id),
+        ...(one.same_text_as && !id ? { same_text: one.same_text_as.map((twin) => { const bill = t.bills.find((b) => b.bill_id === twin.id); return said({ bill_id: twin.id, stage: bill?.stage, stage_date: bill?.stage_date, text_version: twin.version, text_date: twin.version_day, official_text: twin.url, official_page: bill?.bill_url }); }) } : {}),
         ...versions,
         ...(places[0].exact ? {} : { match: 'the words stand near each other, not as one run' }),
         ...(id
@@ -501,7 +513,7 @@ export async function sharesWordingWith(t, id) {
         shared_words, percent_of_this_text: Math.round(share * 100), longest_run: longest_words, longest_passage, official_text: member.text_url,
       })),
       ...(closest.length > CLOSEST ? { others: closest.length - CLOSEST } : {}),
-      what: `Texts on contract pharmacies, compared on ${family.built}; words are counted in runs of ${family.rules?.min_run ?? 12} or more. ${NOT_AUTHORSHIP} find_wording with id and compare_with gives every shared passage. It counts again, from runs of ${SHARED_FROM}, so its numbers can be higher.`,
+      what: `Texts on contract pharmacies, compared on ${family.built}; words are counted in runs of ${family.rules?.min_run ?? 12} or more. ${NOT_AUTHORSHIP} find_wording with id and compare_with gives every shared passage. It counts again, in runs of ${SHARED_FROM} or more and in the text held for the search, which for a law can be the bill or a section of the code, so its numbers can differ.`,
       clinx_page: page,
     },
   };
@@ -512,7 +524,7 @@ export async function aboutWording(t) {
   const [file, family] = await Promise.all([maybe(t.wording?.texts), maybe(t.wording?.family)]);
   return {
     words_of_laws_and_bills: file
-      ? { about: file.about, what_is_held: file.whole, counts: Object.fromEntries([['laws', 'law'], ['sections', 'section'], ['bills', 'bill']].map(([name, of]) => [name, new Set(file.texts.filter((one) => one.of === of).flatMap((one) => [one.id, ...(one.same_text_as ?? [])])).size])), bills_since: file.bills_since, not_held: file.not_held.length, tools: 'find_wording' }
+      ? { about: file.about, what_is_held: file.whole, counts: Object.fromEntries([['laws', 'law'], ['sections', 'section'], ['bills', 'bill']].map(([name, of]) => [name, new Set(file.texts.filter((one) => one.of === of).flatMap(idsOf)).size])), bills_since: file.bills_since, not_held: file.not_held.filter((one) => !file.byId.has(one.id.toLowerCase())).length, tools: 'find_wording' }
       : { unavailable: WORDING_UNREAD.texts },
     shared_wording: family
       ? { about: 'Which laws and bills on contract pharmacies share runs of words, and how many.', texts: family.members.length, compared_on: family.built, tools: 'get_law, get_bill, find_wording with compare_with', page: `${SITE}/bills/family/` }

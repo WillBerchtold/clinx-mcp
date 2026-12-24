@@ -37,7 +37,16 @@ test('a page header or footer inside a sentence goes, and the sentence reads on'
     ['UT', 'reimburses a pharmacy for - 11 - S.B. 138 Enrolled Copy a drug', 'reimburses a pharmacy for a drug'],
     ['MS', 'the Centers for Medicare and ~ OFFICIAL ~ 24/HR26/R1159SG PAGE 5 (RF\\KW) Medicaid Services', 'the Centers for Medicare and Medicaid Services'],
     ['KY', 'UNOFFICIAL COPY 25 RS SB 14/GA AN ACT relating to drugs', 'AN ACT relating to drugs'],
+    ['AR', 'participate in networks; and 04-15-2021 11:26:49 ANS395 As Engrossed: H4/15/21 HB1881 (E) Charging more', 'participate in networks; and (E) Charging more'],
+    ['AR', 'to implement this subchapter. APPROVED: 2/13/25 4 01-30-2025 11:25:38 JMB134', 'to implement this subchapter. APPROVED: 2/13/25'],
+    ['NY', 'STATE OF NEW YORK such limi- EXPLANATION--Matter in italics (underscored) is new; matter in brackets [ ] is old law to be omitted. LBD03887-02-5 A. 6222 2 tations', 'STATE OF NEW YORK such limi- tations'],
   ]) assert.equal(clean(raw, place), words, place);
+  // The title of an act and the day it was approved are its own words; a summary printed with a bill is not.
+  assert.equal(clean('Menu CHAPTER 319 An Act to amend the Code. [H 1162] Approved April 11, 2022 Be it enacted by the General Assembly of Virginia: 1.', 'VA'), 'CHAPTER 319 An Act to amend the Code. [H 1162] Approved April 11, 2022 Be it enacted by the General Assembly of Virginia: 1.');
+  assert.equal(clean('THE SENATE S.B. NO. 1280 This Act shall take effect upon its approval. Report Title: Consumer Protection Description: Prohibits limits.', 'HI'), 'THE SENATE S.B. NO. 1280 This Act shall take effect upon its approval.');
+  // West Virginia: an act keeps its title, and a page of the code loses the site's menu.
+  assert.equal(clean('Menu WEST VIRGINIA LEGISLATURE 2025 REGULAR SESSION A BILL ARTICLE 5. PHARMACISTS. §30-5-7. Rules. (a) A rule. Bill Status | Bill Tracking | Jobs', 'WV'), 'WEST VIRGINIA LEGISLATURE 2025 REGULAR SESSION A BILL ARTICLE 5. PHARMACISTS. §30-5-7. Rules. (a) A rule.');
+  assert.equal(clean('West Virginia Code | §60A-8-6a Menu ARTICLE 8. WHOLESALE DRUGS. §60A-8-6a. Distribution. (a) Definitions. Previous§60A-8-6. Other', 'WV'), '§60A-8-6a. Distribution. (a) Definitions.');
   // Another state's words that only look like a footer stay.
   assert.equal(clean('see House File 423, p. 4 of the journal', 'OH'), 'see House File 423, p. 4 of the journal');
 });
@@ -117,12 +126,15 @@ test('one run: a law, the bill it was, twins, a section of a code, a long budget
     ] });
     const bill = (bill_id, number, more = {}) => ({ bill_id, jurisdiction: 'VT', bill: number, role: 'main', stage: 'Introduced', stage_date: '2026-01-06', introduced_date: '2026-01-06', text_version: 'As Introduced', text_url: `https://example.org/${bill_id}`, ...more });
     const bills = put('bills.json', { retrieved: '2026-12-23', bills: [
-      bill('vt-h1', 'H 1', { stage: 'Became law', stage_date: '2026-05-01', text_version: 'As Enacted' }), bill('vt-h2', 'H 2'), bill('vt-s2', 'S 2'), bill('vt-h9', 'H 9', { role: 'part' }), bill('vt-h10', 'H 10'),
+      bill('vt-h1', 'H 1', { stage: 'Became law', stage_date: '2026-05-01', text_version: 'As Enacted' }), bill('vt-h2', 'H 2'), bill('vt-s2', 'S 2'), bill('vt-h9', 'H 9', { role: 'part' }), bill('vt-h10', 'H 10'), bill('vt-h11', 'H 11', { role: 'part' }), bill('vt-h12', 'H 12', { role: 'part' }),
     ] });
     put('texts/vt-h1.txt', act);
     put('texts/vt-h2.txt', `${act} This one is a bill.`);
     put('texts/vt-s2.txt', `${act}\nThis one is a bill.`);
     put('texts/vt-h9.txt', `${'Money is given to the roads of the state for the year. '.repeat(900)}Sec. 40. A 340B pharmacy is paid the same. ${'Money is given to the schools of the state. '.repeat(900)}`);
+    // The same section on 340B in a budget about other things, and a budget that names the program by its section of federal law.
+    put('texts/vt-h11.txt', `${'Money is given to the parks of the state for the year. '.repeat(900)}Sec. 40. A 340B pharmacy is paid the same. ${'Money is given to the schools of the state. '.repeat(900)}`);
+    put('texts/vt-h12.txt', `${'Money is given to the parks of the state for the year. '.repeat(900)}Sec. 41. A price under 42 U.S.C. 256b stays the same. ${'Money is given to the schools of the state. '.repeat(900)}`);
     const out = join(root, 'out.json');
     execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/make-wording.mjs', import.meta.url)), '--bills', bills, '--texts', join(root, 'texts'), '--laws', laws, '--law-texts', lawTexts, '--out', out], { stdio: 'pipe' });
     const file = JSON.parse(readFileSync(out, 'utf8'));
@@ -134,7 +146,10 @@ test('one run: a law, the bill it was, twins, a section of a code, a long budget
     const [law] = held.byId.get('vt-2026-h1');
     assert.deepEqual([law.whole, law.parts, law.version, law.version_day], [true, [act], 'law', '2026-05-01']);
     assert.equal(held.byId.get('vt-h1')[0].law_id, 'vt-2026-h1');
-    assert.deepEqual(held.byId.get('vt-h2')[0].same_text_as, ['vt-s2']);
+    assert.deepEqual(held.byId.get('vt-h2')[0].same_text_as.map((twin) => [twin.id, twin.url]), [['vt-s2', 'https://example.org/vt-s2']], 'each number keeps its own link');
+    assert.equal(held.byId.get('vt-h9')[0].same_text_as, undefined, 'two budgets with one section alike are two texts');
+    assert.equal(held.byId.get('vt-h11')[0].id, 'vt-h11');
+    assert.ok(held.byId.get('vt-h12')[0].parts.join(' ').includes('A price under 42 U.S.C. 256b stays the same.'));
     assert.equal(held.byId.get('vt-s2')[0].id, 'vt-h2');
     // Held: the section a passage is quoted from, and one the row names by its number. Not held: the law itself again, and one that no row names.
     assert.deepEqual(held.byId.get('vt 9 v.s.a. 1, as amended')[0].for_laws, ['vt-2026-h1']);

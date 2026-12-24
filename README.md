@@ -87,10 +87,10 @@ and Medicare's rate for a year about 470. Tests hold the list to 1,800 and an an
 | Tool | What it answers |
 | --- | --- |
 | `find_laws` | State laws on the books that name 340B, by state, kind or words, which are looked for in how a law is enforced and what is quoted from it too. With `clinic_may_sue`, the laws that let a clinic sue, say they give no private suit, leave it open or do not say, each with its sentence as printed and where the courts stand. With `lists_no`, the laws in which ClinX found no state agency that can act on a breach, or no penalty for a breach of the 340B rule. With `rule` it answers by state instead: which states have a delivery rule, a payment rule, both or neither, since when, which rules end and which are under a court order. |
-| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, who can act and where the courts stand, dates, the passage that names 340B, and which other texts share its wording. |
-| `find_wording` | Which laws and bills hold certain words, each with the passage as printed, its date, how far it got and the official link. `topic` `lawsuits` finds every passage about going to court. With `id` and `compare_with`, what two texts share, word for word. |
+| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, who can act and where the courts stand, dates, the passage that names 340B, and, for a law on contract pharmacies, which other texts share its wording. |
+| `find_wording` | Which laws and bills hold certain words, each with the passage as printed, the text's date where one is known, how far it got and the official link. `topic` `lawsuits` finds every passage about going to court. With `id` and `compare_with`, what two texts share, word for word. |
 | `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. Each comes with its session, because every session numbers its bills from 1 again. |
-| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step, and which other texts share its wording. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
+| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step, and, for a bill on contract pharmacies, which other texts share its wording. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
 | `find_notices` | Federal rules, proposed rules and notices that name 340B, by kind of document, role, words, day of publication, or whether comments are still open. |
 | `get_notice` | One rule or notice in full: the agency that wrote it, what it does about 340B, its comment deadline, the day it takes effect and every other day it sets. |
 | `calendar` | Dated steps, hearings, session days and federal dates. With no dates given: what is coming up from today. |
@@ -166,7 +166,7 @@ each asked by a test in `test/wording.test.js`:
   agency can still act, such as on a license, and names on its own a law whose penalty has no dollar figure, such as
   a misdemeanor.
 
-The texts are one file, `340b-wording.json`, about 4.3 MB, read only when this tool or `about_the_data` is asked. `scripts/make-wording.mjs`
+The texts are one file, `340b-wording.json`, about 4.6 MB, read only when this tool or `about_the_data` is asked. `scripts/make-wording.mjs`
 writes it from the tables of laws and bills and the official texts saved for them. Make it again whenever
 either table changes. `340b-state-laws.json`, `340b-wording.json` and `340b-when-broken.json` go out in one release:
 `node scripts/check-tables.mjs <folder>` stops when they do not agree. `340b-bill-family.json` holds which texts on contract pharmacies share their wording.
