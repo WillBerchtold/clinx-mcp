@@ -12,7 +12,8 @@ Clearer answers. The tools and what they take are the same.
 - `poverty_level` gives the federal rule for health centers with its note: no sliding fee discount over 200% of the
   guideline, and a full discount at or under 100%, though a nominal fee may be collected.
 - `get_bill` for H.R. 2290 says when the bill went to the President, from the daily bills table.
-- `find_bills` and `get_bill` say when a bill's session has ended and the table does not show it as law.
+- `find_bills` and `get_bill` give a session's last day once it has passed and the table does not show the bill as law.
+  A bill with a step after that day gets no such line.
 - `reporting_states` and `state_overview` no longer say that California and Virginia have no law that requires 340B
   reports. Both do. They are in none of the groups.
 - `find_notices` says what it searched when it finds nothing.
