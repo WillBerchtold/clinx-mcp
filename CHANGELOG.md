@@ -2,6 +2,22 @@
 
 What each version changed for the people who use it. The day is the day the version was written.
 
+## 0.7.1 (24 December 2026)
+
+Clearer answers. The tools and what they take are the same.
+
+- `get_notice` for the 340B rebate pilot (`fr-2026-15633`) gives the pilot's days, its drugs, the drug makers with
+  an approved plan and where the court case stands, each with the day it was checked. They come from a new file,
+  `rebate-pilot.json`.
+- `poverty_level` gives the federal rule for health centers with its note: no sliding fee discount over 200% of the
+  guideline, and a full discount at or under 100%, though a nominal fee may be collected.
+- `get_bill` for H.R. 2290 says when the bill went to the President, from the daily bills table.
+- `find_bills` and `get_bill` say when a bill's session has ended and the table does not show it as law.
+- `reporting_states` and `state_overview` no longer say that California and Virginia have no law that requires 340B
+  reports. Both do. They are in none of the groups.
+- `find_notices` says what it searched when it finds nothing.
+- `about_the_data` lists what ClinX has no lookup for.
+
 ## 0.7.0 (23 December 2026)
 
 One new tool, twenty-six in all, and a wider `find_laws`. Everything that could be asked before is asked the same way.

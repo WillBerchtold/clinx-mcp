@@ -351,7 +351,7 @@ It listens at `http://127.0.0.1:8340/mcp` and `http://127.0.0.1:8340/mcp/clinic`
 if you want the filed reports, `340b-state-filings.json` and `340b-reporting-states.json`. The
 last two are read on their own: if either is missing or cannot be read, the tools that need it
 say so and the others answer as before. The same goes for `340b-delivery-and-payment-rules.json`,
-`340b-pharmacy-reach.json`, `hr-2290-sections.json`, `340b-when-broken.json`, `poverty-guidelines.json` and the folder
+`340b-pharmacy-reach.json`, `hr-2290-sections.json`, `340b-when-broken.json`, `poverty-guidelines.json`, `rebate-pilot.json` and the folder
 `health-centers`.
 
 **The filed reports are read one at a time.** The whole filed reports file is 24 MB, more than
