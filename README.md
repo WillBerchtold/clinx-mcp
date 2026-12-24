@@ -147,14 +147,15 @@ each asked by a test in `test/wording.test.js`:
 
 - **Words not found are not proof that no law has them.** Every answer says how many texts were searched, how
   many of them are held in part, and how many ClinX lists without holding their words.
-- **A passage is given as printed.** Menus, page headers, page numbers and line numbers are left out; no word is
-  corrected. "…" marks where a long sentence was cut.
+- **A passage is given as printed,** and no word is corrected. Rules for each place take out the menus, page headers,
+  page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin
+  bills keep that summary, because the words 340B stand nowhere else in the texts saved, and the answer says so. "…" marks where a long sentence was cut.
 - **Words an act strikes out can stand beside the new ones without a mark.** Where a text amends an older one, check
   the official page before you quote it.
 - **Of some laws the page held is a section of the state's code,** as it stood on the day it was saved. It can hold
   later changes, and the act can hold more. The answer says so.
 - **A bill about 340B is held whole, and so is any short text.** Of a budget or another long act only the parts
-  that name 340B are held, with the sections around them.
+  that name 340B, or its section of federal law, are held, with the sections around them.
 - **Each text says which version it is** (introduced, amended, enrolled or law) and what its day is the day
   of. More than one version of a bill can be held: the answer then shows the newest one that has the words and
   names a newer one that does not.

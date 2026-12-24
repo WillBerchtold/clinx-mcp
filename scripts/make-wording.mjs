@@ -26,7 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { clean, countWords, dayOfVersion, isCodePage, namesSection, numberKey, partsAround, unreadable, versionOf } from './wording-text.mjs';
+import { clean, countWords, dayOfVersion, isCodePage, namesSection, numberKey, onlyInSummary, partsAround, unreadable, versionOf } from './wording-text.mjs';
 
 /** A text of up to this many words is held whole, whatever it is about; a law is allowed more, since each one is on the books. */
 const WHOLE = { bill: 2500, law: 8000 };
@@ -173,7 +173,8 @@ for (const bill of billsTable.bills) {
   };
   // A text that names the program only by its section of federal law keeps the parts that do.
   const bySection = NAMED_340B.test(text) ? [] : [...text.matchAll(/\b256b\b/g)].map((m) => m.index);
-  const made = entry({ id: bill.bill_id, of: 'bill', state: bill.jurisdiction, name: bill.bill, ...facts }, text, { whole, also: bySection });
+  const summaryOnly = onlyInSummary(text, bill.jurisdiction) ? { only_in_summary: true } : {};
+  const made = entry({ id: bill.bill_id, of: 'bill', state: bill.jurisdiction, name: bill.bill, ...facts, ...summaryOnly }, text, { whole, also: bySection });
   if (made.parts.length === 0) {
     notHeld.push({ id: bill.bill_id, of: 'bill', state: bill.jurisdiction, why: 'this version of its text does not name 340B' });
     continue;
@@ -190,12 +191,12 @@ for (const bill of billsTable.bills) {
 
 const count = (of) => texts.filter((one) => one.of === of);
 const file = {
-  about: 'The words of the state 340B laws, of the bills that name 340B, and of the sections of state codes that those laws lean on, as the legislatures published them. Menus, page headers, page numbers, line numbers and the summaries some legislatures print with a bill are left out.',
+  about: 'The words of the state 340B laws, of the bills that name 340B or its section of federal law, and of the sections of state codes that those laws lean on, as the legislatures published them. Rules for each place take out the menus, page headers, page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin bills keep that summary, because the words 340B stand nowhere else in the texts saved.',
   license: 'The laws and bills are public texts. ClinX\'s choice and arrangement of them is CC BY 4.0.',
   laws_version: lawsTable.dataset_version ?? '',
   bills_retrieved: billsTable.retrieved ?? '',
   bills_since: billsTable.bills.map((bill) => String(bill.introduced_date ?? '').slice(0, 4)).filter(Boolean).sort()[0] ?? '',
-  whole: 'A bill that is about 340B, and any short text, is held whole. Of a long text on other subjects too, only the parts that name 340B are held, with the sections around them. Of a law, the page that ClinX\'s table links is held. For some that is a section of the state\'s code (code_page), as it stood on the day it was saved: it can hold later changes, and the act can hold more.',
+  whole: 'A bill that is about 340B, and any short text, is held whole. Of a long text on other subjects too, only the parts that name 340B or its section of federal law are held, with the sections around them. Of a law, the page that ClinX\'s table links is held. For some that is a section of the state\'s code (code_page), as it stood on the day it was saved: it can hold later changes, and the act can hold more.',
   not_held: notHeld,
   texts,
 };

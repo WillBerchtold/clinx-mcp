@@ -111,6 +111,11 @@ test('a bill whose words are held as the law it became is not called missing', a
   assert.doesNotMatch((await ask('find_wording', { topic: 'lawsuits', state: 'SD' })).searched, /does not hold/);
 });
 
+test('a bill whose saved text names 340B only in the printed analysis says so, and no other does', async () => {
+  const { results } = await ask('find_wording', { topic: 'lawsuits', in: 'bills', limit: 50 });
+  assert.deepEqual(results.filter((row) => /only in the analysis the legislature printed/.test(row.note ?? '')).map((row) => row.bill_id), ['wi-2025-ab173']);
+});
+
 test('which bills would let a covered entity go to court, and how far each got', async () => {
   const found = await ask('find_wording', { topic: 'lawsuits', in: 'bills', limit: 50 });
   const clinicSide = ['hi-2025-hb712', 'nc-2025-sb479', 'vt-20252026-h266', 'wa-20252026-sb5981', 'nc-2025-hb163', 'il-104th-hb3350', 'pa-20252026-hb2797', 'pa-20252026-sb1486', 'wa-20252026-hb2145', 'wi-2025-ab173'];

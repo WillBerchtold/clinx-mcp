@@ -13,6 +13,7 @@
 /** Where the text begins and ends on a page that prints a menu around it, by place. The first pair that fits is used. */
 const BOUNDS = {
   DE: [[/TITLE \d+ Insurance Code Insurance/, /Delaware General Assembly Judicial/]],
+  FL: [[/(?:Florida Senate - \d{4} |F L O R I D A H O U S E O F )/, null]],
   HI: [[/HOUSE OF REPRESENTATIVES H\.B\. NO\.|THE SENATE S\.B\. NO\.|(?<=X-NONE X-NONE )/, /Report Title ?:|The summary description of legislation appearing on this page/]],
   IL: [[/(?:Public Act \d+-\d+ [HS]B\d+ Enrolled LRB\w+ \d+ [A-Z]+ \d+ b )?AN ACT concerning/, /Effective Date: \d+\/\d+\/\d{4} Footer|Footer Disclaimer This site/]],
   KS: [[/(?:\{?As Amended by (?:Senate|House) Committee(?: of the Whole)?\}? )*Session of \d{4}/, /search keyboard_arrow_up/]],
@@ -46,7 +47,7 @@ const PAGE_LINES = {
   ME: [/\bPage \d+ - \d+LR\d+\(\d+\)/g],
   MO: [/\b(?:C?CS |HS )?(?:SS |SCS |HCS |HB |SB )+(?:Nos?\. )?\d+(?: & \d+)*(?: \d{1,2})(?= [a-z(])/g],
   MS: [/(?:\b[HS]\. B\. No\. \d+ \S+ )?~ OFFICIAL ~ \S+ ST: .{0,300}$/g, /~ OFFICIAL ~ (?:G\d\/\d )?\d+\/HR\d+\/R\d+\S* (?:PAGE \d+ )?\(\S+\)/g, /\b[HS]\. B\. No\. \d+ \S+ (?:PAGE \d+(?: \(\S+\))? )?/g, /\bST: [A-Z].{0,200}?(?=SECTION|\()/g],
-  MT: [/- \d+ - Authorized Print Version – [HS]B \d+ \w+(?: \d+(?:st|nd|rd|th) Legislature \d{4} [HS]B \d+)?/g],
+  MT: [/\bLegislature \d{4} [HS]B \d+\.\d+(?= )/g, /- \d+ - Authorized Print Version – [HS]B \d+ \w+(?: \d+(?:st|nd|rd|th) Legislature \d{4} [HS]B \d+)?/g],
   NC: [/\bPage \d+ (?:Session Law \d+-\d+ (?:Senate|House) Bill \d+|(?:Senate|House) Bill \d+-\w+ Edition)/g, /\b(?:Senate|House) Bill \d+ Session Law \d+-\d+ Page \d+/g, /\b(?:Senate|House) Bill \d+-\w+ Edition Page \d+/g, /\bGeneral Assembly Of North Carolina Session \d{4}\b/g],
   NE: [/ -\d+- LB\d+ LB\d+ \d{4} \d{4}(?= )/g, / -\d+-$/g],
   NH: [/\b[HS]B \d+(?:-[A-Z]+)* - AS [A-Z ]+ - Page \d+ -/g],
@@ -65,6 +66,24 @@ const PAGE_LINES = {
   WA: [/\bp\. \d+ (?:\dSSB|E\dSSB|E?S?SB|E?S?HB|\dSHB) \d+(?:\.\w+)*|\b(?:E?\d?S?[SH]B) \d+(?:\.\w+)* p\. \d+/g],
   WV: [/\bEnr CS for [HS]B \d+\b/g],
   WY: [/\b(?:\d+ )?HB\d+ \d{4} STATE OF WYOMING \d+LSO-\d+|\b\d+ HB\d{4}\b/g],
+};
+
+/**
+ * The summary a legislature prints with a bill, by place: its own heading, and the words of the text that follow it.
+ * A summary printed last has no words after it. When the words after it are not found, nothing is left out.
+ * Wisconsin's analysis is not here: in four of its bills the words 340B stand nowhere else in the text saved
+ * (`onlyInSummary` tells which), so the search would lose them.
+ */
+const SUMMARIES = {
+  CA: [[/LEGISLATIVE COUNSEL.S DIGEST/, /THE PEOPLE OF THE STATE OF CALIFORNIA DO ENACT AS FOLLOWS/i]],
+  IA: [[/EXPLANATION The inclusion of this explanation does not constitute agreement/, null]],
+  ME: [[/SUMMARY This (?:bill|amendment|resolve) /, null]],
+  NH: [[/(?:AMENDED )?ANALYSIS This (?:bill|resolution) /, /STATE OF NEW HAMPSHIRE In the Year/]],
+  NJ: [[/SYNOPSIS /, /An Act concerning/i], [/STATEMENT This bill /, null]],
+  OR: [[/SUMMARY The following summary is not prepared by the sponsors/, /A BILL FOR AN ACT/]],
+  RI: [[/EXPLANATION BY THE LEGISLATIVE COUNCIL OF AN ACT/, null]],
+  VT: [[/Statement of purpose of bill as introduced:/, /An act relating to/]],
+  WV: [[/NOTE: The purpose of this bill is /, null]],
 };
 
 /** On any page: "Page 3 of 12". */
@@ -101,6 +120,28 @@ function between(text, start, end) {
   return to < 0 ? kept : kept.slice(0, to + 1);
 }
 
+/** Whether a text kept with its printed analysis names 340B, or its section of federal law, only in that analysis. */
+export function onlyInSummary(text, place) {
+  if (place !== 'WI') return false;
+  const names = /\b340\s?\(?B\)?\b|\b256b\b/i;
+  const from = text.search(/Analysis by the Legislative Reference Bureau/);
+  if (from < 0 || !names.test(text)) return false;
+  const to = text.slice(from).search(/The people of the state of Wisconsin, represented in senate and assembly/);
+  return !names.test(`${text.slice(0, from)} ${to < 0 ? '' : text.slice(from + to)}`);
+}
+
+/** The text without the summary printed with it. */
+function withoutSummary(text, place) {
+  let kept = text;
+  for (const [start, end] of SUMMARIES[place] ?? []) {
+    const from = kept.search(start);
+    if (from < 0) continue;
+    const to = end ? kept.slice(from).search(end) : kept.length - from;
+    if (to > 0) kept = `${kept.slice(0, from)}${kept.slice(from + to)}`;
+  }
+  return kept;
+}
+
 /** The words of the text itself, on one line. `bounds` are the first words and the words after the end, when a table gives them. */
 export function clean(raw, place, bounds) {
   // Lines the dataset wrote about a saved page, marked [ClinX], are not the page's words.
@@ -116,6 +157,7 @@ export function clean(raw, place, bounds) {
       if (kept !== null) { text = kept; break; }
     }
   }
+  text = withoutSummary(text, place);
   for (const line of [...(PAGE_LINES[place] ?? []), ...ANY_PAGE]) text = text.replace(line, ' ');
   return spaces(withoutRuns(spaces(text)));
 }

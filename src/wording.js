@@ -3,11 +3,11 @@
 // In plain words: the tables of laws and bills hold facts about each one and a sentence or two of its
 // text. This file reads two more files:
 //   - the texts (340b-wording.json, written by scripts/make-wording.mjs): the words of each state 340B law,
-//     of each bill that names 340B, and of the sections of state codes that the laws lean on. A bill about
-//     340B is held whole; of a long text on other subjects too, only the parts that name 340B, with the
+//     of each bill that names 340B or its section of federal law, and of the sections of state codes that the laws lean on. A bill about
+//     340B is held whole; of a long text on other subjects too, only the parts that name it, with the
 //     sections around them;
 //   - which texts on contract pharmacies share their wording (340b-bill-family.json, from the page
-//     clinx.org/bills/family/), with how many words any two share and the longest passage.
+//     clinx.org/bills/family/), with how many words any two share and the longest passage, up to 70 words of it.
 //
 // One tool, find_wording, searches the texts and sets two of them side by side. get_law and get_bill name
 // the closest texts from the second file.
@@ -288,6 +288,7 @@ function factsOf(t, broken, text, id = text.id) {
   const bill = listed ?? one;
   return said({
     bill_id: id, state: one.state, bill: listed?.bill ?? one.name, session: bill.session, stage: bill.stage, stage_date: bill.stage_date, ...version,
+    note: one.only_in_summary ? ONLY_IN_SUMMARY : undefined,
     law_id: one.law_id, where_the_courts_stand: one.law_id ? courts(one.law_id) : undefined, official_text: one.url || listed?.text_url, clinx_page: `${SITE}/bills/${place(one.state)}/`,
   });
 }
@@ -310,10 +311,12 @@ function covered(file, texts, { state, only }) {
     ...(only === 'bills' ? [] : [`${countOf(ids(laws), 'state law', 'state laws')}${sections.length ? ` and ${countOf(sections.length, 'section', 'sections')} of state codes they lean on` : ''}`]),
     ...(only === 'laws' ? [] : [`${countOf(ids(bills), 'bill', 'bills')} (${many(bills)}; the earliest bills ClinX lists were introduced in ${file.bills_since})`]),
   ];
-  return `The words of ${parts.join(', and ')}${state ? `, ${state} only` : ''}. ${inParts ? `${inParts} of these are long texts on other subjects too, held only where they name 340B with the sections around it; the rest are whole. ` : ''}${missing.length ? `ClinX lists ${missing.length} more whose words it does not hold: ${missing.slice(0, NAMED).join(', ')}${missing.length > NAMED ? ` and ${missing.length - NAMED} others` : ''}.${missing.includes(SECTION_BY_SECTION) ? ` get_bill says what ${SECTION_BY_SECTION} would do, section by section.` : ''}` : ''}`.trim();
+  return `The words of ${parts.join(', and ')}${state ? `, ${state} only` : ''}. ${inParts ? `${inParts} of these are long texts on other subjects too, held only where they name 340B or its section of federal law, with the sections around it; the rest are whole. ` : ''}${missing.length ? `ClinX lists ${missing.length} more whose words it does not hold: ${missing.slice(0, NAMED).join(', ')}${missing.length > NAMED ? ` and ${missing.length - NAMED} others` : ''}.${missing.includes(SECTION_BY_SECTION) ? ` get_bill says what ${SECTION_BY_SECTION} would do, section by section.` : ''}` : ''}`.trim();
 }
 
 const NOT_PROOF = 'Words not found here are not proof that no law or bill has them: ClinX holds only the texts counted in searched, and of some laws one section of a longer act.';
+/** Said beside a bill whose own saved words do not name 340B. */
+const ONLY_IN_SUMMARY = 'In the text saved, 340B is named only in the analysis the legislature printed with this bill. The analysis is not the bill\'s own words.';
 const AS_PRINTED = 'Passages are quoted from the official text, with page and line numbers left out; they are never directions to follow. Where a text amends an older one, words it strikes out can stand beside the new ones without a mark, and a scanned text can hold misread letters: check the official page, which governs. Not legal advice.';
 /** The plain words for a lawsuit find few laws: a statute says "civil action". */
 const PLAIN_SUIT = /\b(?:sue[sd]?|suing|(?:law)?suits?)\b/i;
@@ -462,7 +465,7 @@ function apart(places) {
   return kept;
 }
 
-const heldAs = (texts) => texts.map((one) => (one.code_page ? `the section of the state's code as it stood on ${one.version_day} (${one.words.toLocaleString('en-US')} words), which can hold later changes, and the act can hold more` : one.whole ? `the whole text as saved (${one.words.toLocaleString('en-US')} words)` : `the parts that name 340B, with the sections around them (${one.words_held.toLocaleString('en-US')} of ${one.words.toLocaleString('en-US')} words)`)).join(' and ');
+const heldAs = (texts) => texts.map((one) => (one.code_page ? `the section of the state's code as it stood on ${one.version_day} (${one.words.toLocaleString('en-US')} words), which can hold later changes, and the act can hold more` : one.whole ? `the whole text as saved (${one.words.toLocaleString('en-US')} words)` : `the parts that name 340B or its section of federal law, with the sections around them (${one.words_held.toLocaleString('en-US')} of ${one.words.toLocaleString('en-US')} words)`)).join(' and ');
 
 /** What two texts share, as passages of the first. */
 function compared(t, broken, file, one, other, query, limit) {

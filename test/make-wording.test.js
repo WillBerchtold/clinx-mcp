@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clean, dayOfVersion, isCodePage, namesSection, numberKey, partsAround, sectionNumber, unreadable, versionOf, withoutRuns } from '../scripts/wording-text.mjs';
+import { clean, dayOfVersion, isCodePage, namesSection, numberKey, onlyInSummary, partsAround, sectionNumber, unreadable, versionOf, withoutRuns } from '../scripts/wording-text.mjs';
 import { disagreements } from '../scripts/check-tables.mjs';
 import { shapeTexts } from '../src/wording.js';
 
@@ -49,6 +49,27 @@ test('a page header or footer inside a sentence goes, and the sentence reads on'
   assert.equal(clean('West Virginia Code | §60A-8-6a Menu ARTICLE 8. WHOLESALE DRUGS. §60A-8-6a. Distribution. (a) Definitions. Previous§60A-8-6. Other', 'WV'), '§60A-8-6a. Distribution. (a) Definitions.');
   // Another state's words that only look like a footer stay.
   assert.equal(clean('see House File 423, p. 4 of the journal', 'OH'), 'see House File 423, p. 4 of the journal');
+});
+
+test('the summary a legislature prints with a bill goes, and the bill\'s own words stay', () => {
+  for (const [place, raw, words] of [
+    ['CA', 'SB-786 Drug pricing. [ Filed October 07, 2023. ] LEGISLATIVE COUNSEL\'S DIGEST SB 786, Portantino. Existing law governs. Local Program: no BILL TEXT THE PEOPLE OF THE STATE OF CALIFORNIA DO ENACT AS FOLLOWS: SECTION 1.', 'SB-786 Drug pricing. [ Filed October 07, 2023. ] THE PEOPLE OF THE STATE OF CALIFORNIA DO ENACT AS FOLLOWS: SECTION 1.'],
+    ['IA', 'a 340B drug to a pharmacy. EXPLANATION The inclusion of this explanation does not constitute agreement with the explanation’s substance. This bill relates to drugs.', 'a 340B drug to a pharmacy.'],
+    ['ME', 'a violation of this section. SUMMARY This bill prohibits a carrier from paying less.', 'a violation of this section.'],
+    ['NH', 'SPONSORS: Sen. A ANALYSIS This bill sets reports. Matter added appears in bold. STATE OF NEW HAMPSHIRE In the Year of Our Lord', 'SPONSORS: Sen. A STATE OF NEW HAMPSHIRE In the Year of Our Lord'],
+    ['NJ', 'District 19 SYNOPSIS Requires services. CURRENT VERSION OF TEXT Introduced. An Act concerning drugs. Be It Enacted. STATEMENT This bill requires services.', 'District 19 An Act concerning drugs. Be It Enacted.'],
+    ['OR', '(Presession filed.) SUMMARY The following summary is not prepared by the sponsors of the measure. Tells makers. A BILL FOR AN ACT Relating to drugs', '(Presession filed.) A BILL FOR AN ACT Relating to drugs'],
+    ['RI', 'shall take effect upon passage. EXPLANATION BY THE LEGISLATIVE COUNCIL OF AN ACT RELATING TO BUSINESSES This act would prohibit limits.', 'shall take effect upon passage.'],
+    ['VT', 'Subject: Health Statement of purpose of bill as introduced: This bill proposes to prohibit limits. An act relating to drug costs It is hereby enacted', 'Subject: Health An act relating to drug costs It is hereby enacted'],
+    ['WV', 'a pharmacy or pharmacist. NOTE: The purpose of this bill is to change the duties.', 'a pharmacy or pharmacist.'],
+    // A heading whose end is not found, and the same heading in another state, take nothing with them.
+    ['OR', 'SUMMARY The following summary is not prepared by the sponsors of the measure. Tells makers.', 'SUMMARY The following summary is not prepared by the sponsors of the measure. Tells makers.'],
+    ['OH', 'a pharmacy. SUMMARY This bill prohibits limits.', 'a pharmacy. SUMMARY This bill prohibits limits.'],
+  ]) assert.equal(clean(raw, place), words, place);
+  const analysis = 'AN ACT to amend 632. Analysis by the Legislative Reference Bureau The bill protects 340B entities. The people of the state of Wisconsin, represented in senate and assembly, do enact as follows: SECTION 1.';
+  assert.equal(onlyInSummary(analysis, 'WI'), true);
+  assert.equal(onlyInSummary(`${analysis} A 340B entity`, 'WI'), false);
+  assert.equal(onlyInSummary(analysis, 'OH'), false);
 });
 
 test('the page of a code is told from the page of an act', () => {

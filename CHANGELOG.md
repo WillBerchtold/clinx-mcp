@@ -18,7 +18,8 @@ One new tool, twenty-six in all, and a wider `find_laws`. Everything that could 
 - `find_laws` with `text` also reads whom a law binds, its limits, how it is enforced and the passages quoted
   from it, and says which of them held the words.
 - `find_bills` says where to look when words are not in a bill's number, title or summary.
-- `get_law` and `get_bill` name the texts that share the most wording, with the longest passage.
+- `get_law` and `get_bill` name the texts on contract pharmacies that share the most wording, with the longest passage, up to 70
+  words of it.
 - `about_the_data` says what the two new files hold. They are `340b-wording.json` and `340b-bill-family.json`.
 - `scripts/make-wording.mjs` writes the first of them from the official texts, and `scripts/check-tables.mjs` stops when
   the table of laws, their words and the table of who can act do not agree.
