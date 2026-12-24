@@ -477,7 +477,7 @@ test('each address opens its own door, on the web and on a Worker', async () => 
   assert.equal(doorAt('/mcp/clinic'), 'clinic');
   for (const path of ['/', '/mcp/', '/mcp/clinic/', '/mcp/other']) assert.equal(doorAt(path), undefined, path);
   const list = (path) => new Request(`https://example.test${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) });
-  for (const [path, count] of [['/mcp', 25], ['/mcp/clinic', 5]]) {
+  for (const [path, count] of [['/mcp', 26], ['/mcp/clinic', 5]]) {
     assert.equal((await (await worker.fetch(list(path), {}, {})).json()).result.tools.length, count, path);
     const counted = [];
     const reply = await respond(list(path), { tables, origins: 'any', door: doorAt(path), counted: (asked) => counted.push(asked) });
