@@ -7,7 +7,8 @@ of tools for clinics, and its open data comes in two groups.
   and the state legislatures, the rules and notices federal agencies publish, the reports that
   hospitals, health centers and states have filed about 340B, and a calendar of their dates. It
   also says which states have a rule on deliveries to contract pharmacies or on what a 340B
-  pharmacy is paid, and where the contract pharmacies are.
+  pharmacy is paid, and where the contract pharmacies are, and searches the words of the laws and
+  bills themselves.
 - **Health centers:** what each health center reported to HRSA in the Uniform Data System, how
   that changed by year, which lines of the report cannot be compared across years, HRSA's
   funding opportunities with their dates, and HRSA's shortage designations and health center
@@ -22,7 +23,7 @@ published as a package yet, so to run your own copy you start it yourself, as sh
 
 Assistants such as Claude can be given "tools": small lookups they may call while answering a
 question. The Model Context Protocol (MCP) is the common way to offer such tools. This is an MCP
-server with twenty-five of them.
+server with twenty-six of them.
 
 Ask an assistant "which states passed a contract pharmacy law this year?" and, with this server
 connected, it does not have to guess or search the web. It asks the server, gets rows from the
@@ -34,7 +35,7 @@ for an hour, and answers from that copy. The six 340B tables are read when the f
 arrives. Every other file is read only when a question needs it. It only reads. It has no sign-in, no key, no
 account, and it keeps nothing about who asked what.
 
-## The twenty-five tools
+## The twenty-six tools
 
 Four give a finished answer to a question a clinic asks. Eleven answer about 340B, six about health centers, three about how Medicare and Medicaid pay health centers, and `about_the_data` covers them all.
 
@@ -76,8 +77,8 @@ more sentence is needed.
 
 ### The short door
 
-An assistant reads the whole list of its tools again with each question. The list of all twenty-five is about
-8,400 tokens. At `/mcp/clinic` the same server lists five, about 1,460 tokens, with a shorter introduction: the four above
+An assistant reads the whole list of its tools again with each question. The list of all twenty-six is about
+8,900 tokens. At `/mcp/clinic` the same server lists five, about 1,460 tokens, with a shorter introduction: the four above
 and `medicare_health_center_rate`. A usual answer of the four is under 300 tokens. Cash worked out from drugs takes about 350,
 and Medicare's rate for a year about 470. Tests hold the list to 1,800 and an answer of the four to 450.
 
@@ -85,10 +86,11 @@ and Medicare's rate for a year about 470. Tests hold the list to 1,800 and an an
 
 | Tool | What it answers |
 | --- | --- |
-| `find_laws` | State laws on the books that name 340B, by state, kind or words. With `rule` it answers by state instead: which states have a delivery rule, a payment rule, both or neither, since when, which rules end and which are under a court order. |
-| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, who can act and where the courts stand, dates, the passage that names 340B. |
+| `find_laws` | State laws on the books that name 340B, by state, kind or words, which are looked for in how a law is enforced and what is quoted from it too. With `clinic_may_sue`, the laws that let a clinic sue, say they give no private suit, leave it open or do not say, each with its sentence as printed and where the courts stand. With `lists_no`, the laws in which ClinX found no state agency that can act on a breach, or no penalty for a breach of the 340B rule. With `rule` it answers by state instead: which states have a delivery rule, a payment rule, both or neither, since when, which rules end and which are under a court order. |
+| `get_law` | One law in full: citation, who it binds, what it limits, how it is enforced, who can act and where the courts stand, dates, the passage that names 340B, and, for a law on contract pharmacies, which other texts share its wording. |
+| `find_wording` | Which laws and bills hold certain words, each with the passage as printed, the text's date where one is known, how far it got and the official link. `topic` `lawsuits` finds every passage about going to court. With `id` and `compare_with`, what two texts share, word for word. |
 | `find_bills` | Bills that name 340B, by state (or `US` for Congress), stage, role, kind or words. Each comes with its session, because every session numbers its bills from 1 again. |
-| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
+| `get_bill` | One bill in full, with its sponsor, stage, latest step and every dated step, and, for a bill on contract pharmacies, which other texts share its wording. For H.R. 2290 (`us-119-hr2290`) also what each section would do, whom it reaches and when it starts. |
 | `find_notices` | Federal rules, proposed rules and notices that name 340B, by kind of document, role, words, day of publication, or whether comments are still open. |
 | `get_notice` | One rule or notice in full: the agency that wrote it, what it does about 340B, its comment deadline, the day it takes effect and every other day it sets. |
 | `calendar` | Dated steps, hearings, session days and federal dates. With no dates given: what is coming up from today. |
@@ -129,6 +131,46 @@ pages print: the source, the day of the data, the page to open and the limits.
   whom it covers. ClinX does not track every case, and the answer says so.
 - **The pharmacies are counts of registered contracts** on one day, not of prescriptions or dollars.
 - **H.R. 2290 is a bill.** The answer gives where it stood on the day it was checked.
+
+### The words of the laws and bills
+
+`find_wording` searches the texts, not ClinX's summaries. Five questions it and `find_laws` were built for,
+each asked by a test in `test/wording.test.js`:
+
+| Question | Tool |
+| --- | --- |
+| Which state laws let a clinic sue, and which say they give no private suit? | `find_laws` with `clinic_may_sue` |
+| Which laws or bills hold the words "including investigative demands"? | `find_wording` with `text` |
+| Which bills speak of going to court, and how far did each get? | `find_wording` with `topic` `lawsuits` and `in` `bills` |
+| What does Mississippi's law share, word for word, with Louisiana's? | `find_wording` with `id` and `compare_with` |
+| Which laws name no agency, or no penalty? | `find_laws` with `lists_no` |
+
+- **Words not found are not proof that no law has them.** Every answer says how many texts were searched, how
+  many of them are held in part, and how many ClinX lists without holding their words.
+- **A passage is given as printed,** and no word is corrected. Rules for each place take out the menus, page headers,
+  page numbers and line numbers of the saved pages, and the summary a legislature prints with a bill. Four Wisconsin
+  bills keep that summary, because the page saved holds only the opening of each bill and names 340B nowhere else, and the answer says so. "…" marks where a long sentence was cut.
+- **Words an act strikes out can stand beside the new ones without a mark.** Where a text amends an older one, check
+  the official page before you quote it.
+- **Of some laws the page held is a section of the state's code,** as it stood on the day it was saved. It can hold
+  later changes, and the act can hold more. The answer says so.
+- **A bill about 340B is held whole, and so is any short text.** Of a budget or another long act only the parts
+  that name 340B, or its section of federal law, are held, with the sections around them.
+- **Each text says which version it is** (introduced, amended, enrolled or law) and what its day is the day
+  of. More than one version of a bill can be held: the answer then shows the newest one that has the words and
+  names a newer one that does not.
+- **Shared words do not show who wrote a text** or whether one was copied from another.
+- **`topic` `lawsuits` matches words; it is no reading of the law.** For laws on the books `clinic_may_sue` gives what
+  ClinX read in each one. An empty cell there is "not said", never "no".
+- **No penalty is not "nothing can happen", and a penalty without a sum is still a penalty.** `lists_no` `penalty`
+  lists the laws in which ClinX found no fine, no other sum and no class of offense for a breach of the 340B rule. It says under which of them an
+  agency can still act, such as on a license, and names on its own a law whose penalty has no dollar figure, such as
+  a misdemeanor.
+
+The texts are one file, `340b-wording.json`, about 4.6 MB, read only when this tool or `about_the_data` is asked. `scripts/make-wording.mjs`
+writes it from the tables of laws and bills and the official texts saved for them. Make it again whenever
+either table changes. `340b-state-laws.json`, `340b-wording.json` and `340b-when-broken.json` go out in one release:
+`node scripts/check-tables.mjs <folder>` stops when they do not agree. `340b-bill-family.json` holds which texts on contract pharmacies share their wording.
 
 ### The filed reports
 
@@ -331,8 +373,10 @@ function, which is how the program on your own computer works with a plain copy 
 | `src/pages.js` | Where each filed report is shown on clinx.org. |
 | `src/clinic-tools.js` | The four tools that give a finished answer. |
 | `src/rebate-cash-*.js`, `src/sliding-fee-*.js` | The sums and words of two pages of clinx.org, made from the site's files. Not edited here. |
-| `src/tools.js` | The list of all twenty-five tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
+| `src/tools.js` | The list of all twenty-six tools, and the eleven about 340B with `about_the_data`: what each takes and how it answers from the tables. |
 | `src/page-tables.js` | The five small files behind the pages on delivery and payment rules, on where contract pharmacies are, on H.R. 2290, on who can act when a law is broken and on the poverty guidelines, and what the 340B tools say from them. |
+| `src/wording.js` | `find_wording`, its two files, and what `get_law` and `get_bill` say of shared wording. |
+| `scripts/make-wording.mjs`, `scripts/wording-text.mjs` | Write the file of the words of the laws and bills, and clean each saved text for it. |
 | `src/health-center-tools.js` | The health center tools, and what `about_the_data` says about the health center sets. |
 | `src/year-tools.js` | `health_center_years`, and the note on lines that cannot be compared across years. |
 | `src/medicare-tools.js` | The three Medicare and Medicaid tools, and what `about_the_data` says about their files. |
@@ -367,7 +411,7 @@ handshake; a client that agrees an earlier one is told the name, title and versi
 What each version added is in [CHANGELOG.md](CHANGELOG.md).
 
 On 15 November 2026 Claude Code 2.1.306 was pointed at the server. It opened with
-`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty-five now). Those exact messages are now
+`server/discover`, was told 2026-07-28, and listed the tools (seven then, twenty-six now). Those exact messages are now
 one of the tests. A whole question asked through an assistant, start to finish, has not been
 tried yet; nor has any other client.
 
@@ -431,12 +475,13 @@ The copy at clinx.org/mcp is counted this way and no other. The site's
 
 ## Tests
 
-    npm test          # 171 tests and 5 live checks that are skipped, no network
+    npm test          # 200 tests and 5 live checks that are skipped, no network
     npm run test:live # five checks against the published files at clinx.org
 
 Every pull request runs `npm test` and `npm run check:public-text` (`.github/workflows/checks.yml`).
 
-The tests cover both protocol eras, every tool, the ten questions above asked by a test client,
+The tests cover both protocol eras, every tool, the ten questions above asked by a test client, the five on the
+words of the laws and bills, the script that writes their file,
 every kind of mistaken input, a health center
 file that cannot be read (its tool says so and the others go on answering), what a host is
 told about a request and what it is not, the helper program
@@ -450,6 +495,8 @@ server on a local port.
   reporting states tables. Of the registry it has the count of contract pharmacies by state, not the
   sites or the pharmacies by name, and the drug rows of a report are
   given as lines of that report, not as a separate search.
+- The words of a bill are held in one version, the one ClinX's table links, and only of the bills in that
+  table. Earlier drafts are not held yet. Federal notices have no search of their full words.
 - Federal notices go back to January 2025. There is no table of court cases: an order ClinX found
   on a state's delivery or payment rule is given with that rule. Which drug makers an agency has
   approved for the rebate pilot is not in the tables.

@@ -109,7 +109,7 @@ test('the older protocol: ping, the tool list and a tool call work without _meta
   assert.deepEqual((await ask('ping')).result, {});
   const { result } = await ask('tools/list');
   assert.equal(result.resultType, undefined);
-  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'when_a_law_is_broken', 'rebate_cash', 'find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'health_center_picture', 'poverty_level', 'medicare_health_center_rate', 'get_health_center_cost_report', 'state_medicaid_health_center_payment', 'about_the_data']);
+  assert.deepEqual(result.tools.map((t) => t.name), ['find_bills', 'get_bill', 'find_laws', 'get_law', 'find_wording', 'find_notices', 'get_notice', 'calendar', 'reporting_states', 'find_filings', 'get_filing', 'state_overview', 'when_a_law_is_broken', 'rebate_cash', 'find_health_centers', 'get_health_center_report', 'health_center_years', 'find_funding_opportunities', 'health_center_calendar', 'shortage_area_changes', 'health_center_picture', 'poverty_level', 'medicare_health_center_rate', 'get_health_center_cost_report', 'state_medicaid_health_center_payment', 'about_the_data']);
 });
 
 test('a notification gets no answer', async () => {
@@ -139,12 +139,12 @@ test('every tool is described so a client can show and call it', () => {
 });
 
 test('every tool states its hints as plain true or false: it reads, removes nothing and reaches nothing outside', async () => {
-  assert.equal(TOOLS.length, 25);
+  assert.equal(TOOLS.length, 26);
   // As the tools are written, and as a client is sent them, the older way and the newer way.
   const listed = (await ask('tools/list')).result.tools;
   const listedModern = (await modern('tools/list')).result.tools;
-  assert.equal(listed.length, 25);
-  assert.equal(listedModern.length, 25);
+  assert.equal(listed.length, 26);
+  assert.equal(listedModern.length, 26);
   for (const tool of [...TOOLS, ...listed, ...listedModern]) {
     // A directory that lists servers asks for these three to be said, never left to a default.
     for (const hint of ['readOnlyHint', 'destructiveHint', 'openWorldHint']) assert.equal(typeof tool.annotations[hint], 'boolean', `${tool.name}.${hint}`);
@@ -527,6 +527,7 @@ test('every tool sends its answer once, as text, and no whole reply passes the s
     get_bill: { bill_id: 'ri-2025-hb5634' },
     find_laws: { limit: 100 },
     get_law: { law_id: 'ri-2025-s114' },
+    find_wording: { topic: 'lawsuits', limit: 50 },
     find_notices: { limit: 100 },
     get_notice: { notice_id: 'fr-2026-19535' },
     calendar: { from: '2000-01-01', limit: 100 },
@@ -640,7 +641,7 @@ test('find_bills: where the rows are long, the list holds as many whole rows as 
 test('the version is the same wherever it is stated', async () => {
   const { readFile } = await import('node:fs/promises');
   const stated = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version;
-  assert.equal(stated, '0.6.0');
+  assert.equal(stated, '0.7.0');
   assert.equal(SERVER.version, stated);
   assert.equal((await ask('initialize', { protocolVersion: LEGACY[0], capabilities: {}, clientInfo: { name: 't', version: '0' } })).result.serverInfo.version, stated);
 });
