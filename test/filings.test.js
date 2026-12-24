@@ -98,7 +98,7 @@ test('reporting_states: by state and by group, and what is not listed', async ()
   assert.equal(group.matched, 3);
   const none = await out('reporting_states', { state: 'TX' });
   assert.equal(none.matched, 0);
-  assert.match(none.not_listed, /not on ClinX's list/);
+  assert.match(none.not_listed, /holds no law of TX that requires 340B reports\. That is not proof/);
   assert.match((await run('reporting_states', { group: 'secret' })).content[0].text, /group must be one of: own-reports/);
   assert.match((await run('reporting_states', { state: 'FED' })).content[0].text, /filed with a state/);
 });
