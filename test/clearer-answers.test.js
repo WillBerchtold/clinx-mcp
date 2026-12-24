@@ -63,12 +63,15 @@ test('poverty_level gives the federal rule past 200% and at or under 100%, and l
 test('a bill whose session has ended says so, and only then', async () => {
   const { bills } = await out('find_bills', { state: 'TX', limit: 50 });
   const held = await file('340b-bills.json');
-  const over = held.bills.filter((b) => b.session_end < held.retrieved && !b.law && !/^(Became law|Did not pass)/.test(b.stage));
+  const over = held.bills.filter((b) => b.session_end < held.retrieved && !(b.latest_action_date > b.session_end) && !b.law && !/^(Became law|Did not pass)/.test(b.stage));
   assert.ok(over.length > 0);
   for (const b of bills) assert.equal('session_over' in b, over.some((o) => o.bill_id === b.bill_id), b.bill_id);
   const one = (await out('get_bill', { bill_id: over[0].bill_id })).bill;
-  assert.equal(one.session_over, `This session ended on ${over[0].session_end}, and on ${held.retrieved} the table did not show this bill as law.`);
+  assert.equal(one.session_over, `The table gives ${over[0].session_end} as this session's last day, and on ${held.retrieved} it did not show this bill as law.`);
   assert.equal('session_over' in (await out('get_bill', { bill_id: 'us-119-hr2290' })).bill, held.retrieved > '2027-01-03');
+  // A bill with a step after that day is still being worked on, so nothing is said of its session.
+  const after = tablesWith({ change: { '340b-bills.json': (f) => ({ ...f, bills: f.bills.map((b) => (b.bill_id === over[0].bill_id ? { ...b, latest_action_date: f.retrieved } : b)) }) } });
+  assert.equal('session_over' in (await out('get_bill', { bill_id: over[0].bill_id }, after)).bill, false);
   // The day a session ends is not past it.
   const edge = tablesWith({ change: { '340b-bills.json': (f) => ({ ...f, bills: f.bills.map((b) => (b.bill_id === over[0].bill_id ? { ...b, session_end: f.retrieved } : b)) }) } });
   assert.equal('session_over' in (await out('get_bill', { bill_id: over[0].bill_id }, edge)).bill, false);
@@ -81,10 +84,12 @@ test('a state with a reporting law that is in none of the groups is not told it 
   for (const [state, law] of added) {
     const said = await out('reporting_states', { state }, held);
     assert.equal(said.matched, 0);
-    assert.ok(said.not_listed.startsWith(`${state} has a law that requires 340B reports (${law}), but it is not in these groups`), said.not_listed);
+    assert.ok(said.not_listed.startsWith(`${state} has a law that requires 340B reports (${law}), but it is in none of the groups of reporting_states`), said.not_listed);
     assert.deepEqual((await out('state_overview', { state }, held)).reporting, { listed: false, note: said.not_listed });
   }
   assert.match((await out('reporting_states', { state: 'TX' }, held)).not_listed, /holds no law of TX that requires 340B reports\. That is not proof/);
+  // A state asked for with a group it is not in is told its group, not that it has none.
+  assert.equal((await out('reporting_states', { state: 'RI', group: 'state-totals' }, held)).not_listed, 'RI is in the group own-reports, not state-totals.');
 });
 
 test('an empty answer from find_notices says what was searched, and about_the_data what is not held', async () => {
@@ -92,6 +97,9 @@ test('an empty answer from find_notices says what was searched, and about_the_da
   assert.equal(none.matched, 0);
   assert.match(none.nothing_listed, /summary only, not the whole document\. That is not proof/);
   assert.equal('nothing_listed' in await out('find_notices', { text: 'rebate' }), false);
+  // Words that fit, and a filter that empties the list: the line speaks of both.
+  const filtered = await out('find_notices', { text: 'rebate', from: '2030-01-01' });
+  assert.match(filtered.nothing_listed, /^No document in ClinX's table fits these words and filters together\./);
   const about = await out('about_the_data', {});
   for (const topic of [/who counts as a patient/, /Health Center Program/, /malpractice/, /telehealth/, /eligible for Medicaid/, /clinx\.org\/health-centers\/work-rule\//]) assert.match(about.not_held, topic);
   assert.equal(about.rebate_pilot.page, 'https://clinx.org/rebate-pilot/');
